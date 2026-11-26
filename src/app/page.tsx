@@ -26,7 +26,10 @@ export default function Home() {
       {/* No ctaLabel: the navbar renders the real <WhatsAppLeadButton />,
           whose label is hardcoded so the CTA copy can't drift. */}
       <Navbar brand={brand.brand.name} links={brand.nav.links} />
-      <main>
+      {/* id ו-tabIndex הם היעד של קישור הדילוג ב-layout.tsx. בלי
+          tabIndex={-1} הדפדפן רק גולל לעוגן והפוקוס נשאר בקישור,
+          כלומר ה-Tab הבא מחזיר לנאבבר - בדיוק מה שהדילוג בא למנוע. */}
+      <main id="main" tabIndex={-1}>
         <Hero />        {/* 1 — Hero, the page's only <h1> */}
         <Symptoms />    {/* 2 — מה מביא נשים לקליניקה */}
         <Approach />    {/* 3 — לא כל אחת מקבלת את אותו טיפול */}

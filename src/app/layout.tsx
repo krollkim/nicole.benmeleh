@@ -83,6 +83,21 @@ export default function RootLayout({
       className={`${fontFrankRuhlLibre.variable} ${fontAssistant.variable}`}
     >
       <body className="font-body antialiased">
+        {/* קישור דילוג. חייב להיות הראשון בגוף, כי כל ערכו הוא שהוא
+            הדבר הראשון שמקבל פוקוס - לפני הלוגו, לפני שבעת פריטי
+            הניווט ולפני כפתור הוואטסאפ.
+
+            start-4 ולא left-4: ב-RTL הוא צריך לצוץ בימין, שם העין
+            נכנסת. z-[60] כי הנאבבר הוא fixed z-50.
+
+            מלא ולא מסגרת, מאותו נימוק שפסל ghost buttons בסקשן 2 -
+            אלמנט שמופיע לשבריר שנייה חייב להיקרא מיד. */}
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[60] focus:rounded-pill focus:bg-lavender focus:px-6 focus:py-3 focus:text-body focus:font-semibold focus:text-ground"
+        >
+          דלגי לתוכן
+        </a>
         <GSAPInit />
         <JsonLd data={siteGraph} />
         <JsonLd data={faqPageJsonLd} />

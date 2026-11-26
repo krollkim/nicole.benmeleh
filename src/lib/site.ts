@@ -38,10 +38,14 @@ export const CLINIC_COUNTRY = 'IL'
 // The same number in wa.me's digits-only shape lives in src/lib/whatsapp.ts
 // as WHATSAPP_PHONE — if one changes, change both.
 //
-// Deliberately NOT rendered as a visible phone number or a `tel:` link
-// anywhere on the page: the whole funnel is "write to me on WhatsApp and we
-// talk first, nothing is booked". This constant exists only for `telephone`
-// in the JSON-LD.
+// Feeds `telephone` in the JSON-LD. The footer also prints the number as
+// plain text in its local 052-696-0896 shape, hardcoded there rather than
+// derived from this constant: the two formats serve different readers.
+//
+// Still deliberately NOT a `tel:` link anywhere on the page. It is the same
+// number as the WhatsApp one, so as a channel it adds nothing, and as a
+// button it would open a second route and weaken the single conversion the
+// page is built for. It is a legitimacy signal, not a CTA.
 export const CLINIC_PHONE = '+972526960896'
 
 // No opening hours were supplied in the copy doc — `openingHoursSpecification`

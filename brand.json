@@ -39,8 +39,16 @@
         "href": "/#about"
       },
       {
+        "label": "מה מספרות",
+        "href": "/#reviews"
+      },
+      {
         "label": "שאלות",
         "href": "/#faq"
+      },
+      {
+        "label": "איך מתחילות",
+        "href": "/#howitworks"
       }
     ],
     "cta": {

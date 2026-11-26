@@ -43,8 +43,13 @@ export default function Navbar({ brand, links }: NavbarProps) {
           <span className="font-display font-semibold text-ink">{brand}</span>
         </a>
 
-        {/* Desktop links (center) */}
-        <nav className="hidden md:flex gap-8 flex-1 justify-center">
+        {/* Desktop links (center).
+            lg ולא md (26/11/2026): עם חמישה פריטים md עבד, ועם
+            שבעה הוא נשבר. נמדד ב-768 - הקישורים נגעו גם במותג וגם
+            ב-CTA, ניגוד 0 משני הצדדים. ב-1024 נשארו 23px, וב-1440
+            יש 143. אז הסרגל האופקי מתחיל ב-lg, ומתחתיו ההמבורגר
+            שכבר קיים לוקח את התפקיד. */}
+        <nav className="hidden lg:flex gap-6 flex-1 justify-center">
           {links.map((l) => (
             <a key={l.href} href={l.href} className="text-ink transition-colors hover:text-lavender">
               {l.label}
@@ -63,7 +68,7 @@ export default function Navbar({ brand, links }: NavbarProps) {
           href={buildWhatsAppUrl(WHATSAPP_PHONE, buildWhatsAppMessage())}
           target="_blank"
           rel="noopener noreferrer"
-          className="hidden text-ink underline underline-offset-4 transition-opacity hover:opacity-70 md:block"
+          className="hidden text-ink underline underline-offset-4 transition-opacity hover:opacity-70 lg:block"
         >
           בואי נדבר
         </a>
@@ -71,7 +76,7 @@ export default function Navbar({ brand, links }: NavbarProps) {
         {/* Mobile hamburger */}
         <button
           type="button"
-          className="md:hidden -me-2 flex h-11 w-11 items-center justify-center text-h3 text-ink"
+          className="lg:hidden -me-2 flex h-11 w-11 items-center justify-center text-h3 text-ink"
           aria-label="תפריט"
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
@@ -82,7 +87,7 @@ export default function Navbar({ brand, links }: NavbarProps) {
 
       {/* Mobile menu */}
       {open && (
-        <nav className="md:hidden bg-ground px-4 py-4 flex flex-col gap-4">
+        <nav className="lg:hidden bg-ground px-4 py-4 flex flex-col gap-4">
           {links.map((l) => (
             <a
               key={l.href}
