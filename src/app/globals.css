@@ -111,6 +111,11 @@
   /* ── תנועה · GSAP power2.out ── */
   --ease-out: cubic-bezier(0.5, 1, 0.89, 1);
   --animate-ping: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
+  /* סקשן 2 במובייל · כניסת בועת הפרטים מצד התמונה. הכיוון מגיע
+     מ---bubble-from שנקבע inline, כי הצד מתחלף לפי התסמין.
+     העקומה כתובה מפורשות ולא כ-var(--ease-out), בדיוק כמו
+     --animate-ping שמעליה. */
+  --animate-bubble-in: bubble-in 0.3s cubic-bezier(0.5, 1, 0.89, 1) both;
 }
 
 @keyframes ping {
@@ -118,6 +123,17 @@
   100% {
     transform: scale(2);
     opacity: 0;
+  }
+}
+
+@keyframes bubble-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--bubble-from, 0)) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
   }
 }
 

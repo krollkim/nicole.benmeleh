@@ -29,7 +29,7 @@ export const PERSON_NAME = 'ניקול בן מלך'
 export const PERSON_JOB_TITLE = 'מטפלת ברפואה סינית'
 
 // ── Clinic NAP — verbatim, docs/nicole-page-copy-v11.md §9 / brand.json sections.contact.clinic ──
-export const CLINIC_NAME = 'קליניקת "בית מרפה"'
+export const CLINIC_NAME = 'קליניקת "בית מרפא"'
 export const CLINIC_STREET_ADDRESS = 'אחד העם 89'
 export const CLINIC_CITY = 'תל אביב'
 export const CLINIC_COUNTRY = 'IL'

@@ -60,8 +60,13 @@ export default function Footer({ brand, tagline, disclaimer }: FooterProps) {
 
           {/* איפה, ואיך מגיעים אליה */}
           <div className="flex flex-col gap-2 text-body">
-            <span className="font-semibold">קליניקת &quot;בית מרפה&quot;</span>
-            <span className="text-ground/70">אחד העם 89, תל אביב</span>
+            <span className="font-semibold">קליניקת &quot;בית מרפא&quot;</span>
+            {/* הסוגריים הן הכוונה לאדם, ולכן הן כאן ורק כאן.
+                ב-JSON-LD השדה streetAddress נשאר 'אחד העם 89' נקי
+                (site.ts:33 → schema.ts:70) — גוגל מצליב NAP מול
+                ציטוטים אחרים, והערת הכוונה בתוך שדה כתובת שוברת
+                את ההצלבה. */}
+            <span className="text-ground/70">אחד העם 89 (פינת החשמונאים), תל אביב</span>
             {/* dir=ltr: בלי זה ה-@ קופץ לצד הלא נכון בעברית */}
             <a
               dir="ltr"

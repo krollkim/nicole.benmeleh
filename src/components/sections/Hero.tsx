@@ -61,7 +61,7 @@ export default function Hero() {
         <div className="relative z-10 order-2 -mt-20 px-4 md:order-1 md:mt-0 md:px-0 md:ps-6 lg:ps-24">
           <div className="bg-ground p-6 lg:p-0 lg:py-14">
             <h1 className="text-balance font-display text-display font-medium text-ink">
-              ווסת שמכאיבה. עיכול שלא מסתדר. כאב שחוזר ולא עובר.
+              וסת שמכאיבה. עיכול שלא מסתדר. כאב שחוזר ולא עובר.
             </h1>
             <p className="mt-6 max-w-measure text-lead text-ink-soft">
               רפואה סינית לנשים, בקליניקה בתל אביב. מתחילות באבחון, ומשם מטפלות בשורש.
