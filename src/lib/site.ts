@@ -34,6 +34,22 @@ export const CLINIC_STREET_ADDRESS = 'אחד העם 89'
 export const CLINIC_CITY = 'תל אביב'
 export const CLINIC_COUNTRY = 'IL'
 
+// Entrance coordinates, 14/12/2026. Kim read the pin off Google Maps as the
+// Plus Code "3QCH+64 תל אביב-יפו", with a Street View frame of the building
+// showing the number 89 and the steps up to the door.
+//
+// Decoded rather than trusted: "3QCH+64" is a SHORT code, so its first four
+// characters come from the locality. Encoding Tel Aviv-Yafo gives
+// 8G4P3QPJ+4P, so the prefix is 8G4P and the full code is 8G4P3QCH+64.
+// That decodes to a 0.000125° cell (~14 m) whose centre is the pair below:
+// inside Tel Aviv, 1.68 km from the city centroid, ~250 m from
+// Rothschild/Habima — which is where אחד העם runs.
+//
+// If the clinic moves, re-derive from a new Plus Code. Do not nudge these by
+// hand: they place a real clinic on every map that reads the JSON-LD.
+export const CLINIC_LAT = 32.070563
+export const CLINIC_LNG = 34.777813
+
 // ניקול's number, E.164 for structured data (local 052-696-0896).
 // The same number in wa.me's digits-only shape lives in src/lib/whatsapp.ts
 // as WHATSAPP_PHONE — if one changes, change both.

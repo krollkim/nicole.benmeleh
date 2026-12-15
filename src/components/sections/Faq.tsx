@@ -16,7 +16,43 @@ import StaggerReveal from '@/components/ui/StaggerReveal'
  * (faqPageJsonLd) — if it ever changes again, change BOTH or the page and its
  * structured data desync.
  *
- * "כמה זה עולה?" deliberately answers with no price — do not add one.
+ * "כמה זה עולה?" deliberately answers with no price. DECIDED 01/12/2026
+ * by Kim after a research round. Do not add one without reading this.
+ *
+ * It is NOT "transparency hurts conversion". Both sides are empirically thin:
+ *
+ *   The one experiment close to the question (vacation packages, PMC9822728)
+ *   found transparency lowered purchase intent, but with NO significant
+ *   difference at high consumer involvement. A woman in pain choosing a
+ *   practitioner is high involvement, so for this audience the effect is
+ *   roughly neutral either way. The healthcare price-transparency literature
+ *   also finds patients barely price-shop (scoping review: weak effect, low
+ *   uptake; New Hampshire: no switching to cheaper providers), which weakens
+ *   the opposite argument that a number commoditises you. No study exists of
+ *   a self-pay solo practitioner.
+ *
+ * The decision first rested on ANCHORING — she charged 250 and wanted to
+ * raise it, so publishing 250 would have fixed a public reference point on
+ * the number she was leaving. THAT ARGUMENT IS GONE: on the evening of
+ * 01/12/2026 she set her new price at 300. Recorded here so nobody later
+ * reads a "revisit when she sets her price" note, finds that she did, and
+ * cannot tell whether the silence was a decision or an oversight.
+ *
+ * It was a decision. What holds it up now:
+ *   - the evidence above, which is neutral for this audience;
+ *   - Kim: whoever walks the whole flow and reaches WhatsApp gets every
+ *     detail from ניקול directly, so the page costs them nothing;
+ *   - ניקול's own market read: "אם אני מסתכלת על אתרים של מטפלים אני לא
+ *     רואה מחירים ברובם".
+ *
+ * REVISIT only on evidence, not on opinion: once the site has a domain and
+ * analytics, a month with and a month without, counting WhatsApp enquiries.
+ * If it is ever published, publish 300 as a floor ("מפגש בודד מ-300 ₪"),
+ * never as a price list — the series is built after the diagnosis and
+ * genuinely varies.
+ *
+ * The answer text is mirrored in src/lib/schema.ts faqPageJsonLd — if it
+ * ever changes, change BOTH.
  */
 
 interface QA {
@@ -53,6 +89,21 @@ const faqs: QA[] = [
   {
     q: 'זה במקום רופא?',
     a: 'לא. רפואה סינית היא טיפול משלים. היא לא מחליפה בדיקות, אבחנות או טיפול רפואי, ואני תמיד אשמח שנעבוד לצד הגורמים המטפלים שלך.',
+  },
+  {
+    // נוסף 01/12/2026. המקור אינו docs/nicole-page-copy-v11.md כמו שאר
+    // השאלות, אלא שיחת וואטסאפ של קים עם ניקול באותו ערב שבה היא
+    // אישרה את הניסוח ("שנכון").
+    //
+    // אחרון בכוונה: ה-FAQ נגמר בכך שהיא מוכנה להגיד "לא אני", ומיד
+    // אחריו בא סקשן 8 שהוא הבקשה. מי שקוראת את זה פוגשת מטפלת שלא
+    // מנסה למכור לה, ואז מתבקשת לכתוב.
+    //
+    // ניקול חששה שזה יותר מדי מידע ושזה נדיר. שתי ההסתייגויות שלה
+    // נמצאות בתשובה עצמה - "נדיר" ו"רק מתוך השיחה והאבחון" - כדי
+    // שהיא לא תתחייב ליותר ממה שהיא יכולה לעמוד בו.
+    q: 'יש מצבים שאת לא האדם הנכון?',
+    a: 'יש. זה תלוי במה שעולה באבחון — אם מה שאת צריכה דורש מומחיות אחרת, או טיפול שאני לא נותנת, אני אומרת את זה ומפנה אותך הלאה. זה נדיר, ואני יודעת את זה רק מתוך השיחה והאבחון. אבל אם זה המצב, תשמעי את זה ממני.',
   },
 ]
 

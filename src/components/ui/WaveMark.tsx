@@ -15,7 +15,7 @@
  *
  * onDark: על הפאנל הסגול-העמוק של הפוטר הקו הלבנדר נמדד 1.96:1 מול הרקע
  * ונבלע בו. במצב הזה הוא עובר לקרם (10.12:1), בדיוק כפי שההאנדאוף עושה
- * ב-export-footer-3b/footer.html שורה 42. הדבש נשאר דבש — 5.66:1 שם.
+ * ב-design/export-footer-3b/footer.html שורה 42. הדבש נשאר דבש — 5.66:1 שם.
  */
 export default function WaveMark({
   className = '',
