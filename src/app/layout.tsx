@@ -60,17 +60,29 @@ export const metadata: Metadata = {
     title: 'ניקול בן מלך | רפואה סינית לנשים בתל אביב',
     description: 'רפואה סינית לנשים, בקליניקה בתל אביב. מתחילות באבחון, ומשם מטפלות בשורש.',
   },
-  // NOINDEX UNTIL LAUNCH — deliberate. FLIP THIS TO index:true, follow:true
-  // AT LAUNCH, together with src/app/robots.ts.
+  // INDEXABLE since 16/12/2026. Flipped together with the `allow: '/'` in
+  // src/app/robots.ts — those two are a pair, and putting one back without
+  // the other leaves the site half-blocked in a way that is hard to notice:
+  // robots.txt would permit the crawl while this tag still tells Google to
+  // drop the page from the index.
   //
-  // WHAT IS STILL MISSING, as of 16/12/2026: only a host. SITE_URL is set
-  // ('https://nicolebenmeleh.com') and WHATSAPP_PHONE was never a placeholder
-  // despite what an earlier version of this comment claimed. The site has
-  // simply never been deployed — the domain's A record still points at
-  // GoDaddy's parking page. See the longer note in src/app/robots.ts.
+  // Served at https://nicolebenmeleh.com — Netlify, apex is primary, www 301s
+  // to it, Let's Encrypt valid to 16/03/2027. Full launch checklist lives in
+  // src/app/robots.ts.
+  //
+  // `max-image-preview: large` is what lets Google show the clinic photos at
+  // full size in results instead of a thumbnail. For a visual, trust-led page
+  // that is most of the click.
   robots: {
-    index: false,
-    follow: false,
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
   },
 }
 
