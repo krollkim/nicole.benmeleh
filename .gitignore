@@ -23,3 +23,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# derived view of TASKS.md / STATUS.md (npm run status)
+/status.html

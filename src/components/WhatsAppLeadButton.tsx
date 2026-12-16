@@ -17,8 +17,32 @@ export interface WhatsAppLeadButtonProps {
   funnel?: string
   /** Override the prefilled message entirely. Must stay short, warm, neutral — no price, no promises. */
   message?: string
+  /**
+   * הקשר הצבע של שורת המשנה.
+   *
+   * 'default' — טקסט משני על הקרקע הקרמית. נמדד 5.40:1.
+   * 'onBand'  — על פס צבע ברוחב מלא, כלומר הדבש בסקשן 7. שם
+   *             text-ink-soft נותן 3.02:1 ונופל, ולכן השורה עוברת
+   *             לדיו מלא: 8.32:1.
+   *
+   * החליף את 'onImage', שהיה ענף מת — הוא לא הועבר מאף מקום, והוא
+   * נתן text-ground/85 שנמדד 4.24:1 ונפל גם הוא. הוא נכתב לכפתור
+   * שיושב על תצלום, וההירו ויתר על הסקרים.
+   */
+  tone?: 'default' | 'onBand'
   /** Show the "לא קובעות כלום לפני שדיברנו." sub-line beneath the button. Default true. */
   showSubtext?: boolean
+  /**
+   * Where the button and its sub-line sit inside their own box.
+   *
+   * 'center' keeps the historical behaviour. 'start' exists because the
+   * centred sub-line lands 39px inside the content column: the wrapper centres
+   * it under the BUTTON, not under the column, so in a left-aligned text block
+   * it reads as a stray indent. Passing a className cannot fix this — items-center
+   * and items-start carry equal specificity and the winner depends on stylesheet
+   * order, not on the order they are written in.
+   */
+  align?: 'center' | 'start'
   /** Classes for the outer wrapper (button + optional sub-line). */
   className?: string
   /** Classes for the <a> button itself, for per-section sizing/placement. */
@@ -36,25 +60,31 @@ export function WhatsAppLeadButton({
   funnel = WHATSAPP_FUNNEL,
   message,
   showSubtext = true,
+  align = 'center',
+  tone = 'default',
   className = '',
   buttonClassName = '',
 }: WhatsAppLeadButtonProps) {
   const finalMessage = message ?? buildWhatsAppMessage(funnel)
 
   return (
-    <div className={`inline-flex flex-col items-center gap-2 text-center ${className}`}>
+    <div
+      className={`inline-flex flex-col gap-2 ${align === 'start' ? 'items-start text-start' : 'items-center text-center'} ${className}`}
+    >
       <a
         href={buildWhatsAppUrl(phone, finalMessage)}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="בואי נדבר בוואטסאפ עם ניקול בן מלך"
-        className={`inline-flex items-center gap-2 rounded-pill bg-accent px-7 py-3.5 text-base font-medium text-white shadow-md transition-transform hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${buttonClassName}`}
+        className={`inline-flex items-center gap-2 rounded-pill bg-lavender px-7 py-3.5 text-body font-medium text-ground transition-transform hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lavender focus-visible:ring-offset-2 ${buttonClassName}`}
       >
         <WhatsAppIcon />
         <span>בואי נדבר בוואטסאפ</span>
       </a>
       {showSubtext && (
-        <p className="text-sm text-muted">לא קובעות כלום לפני שדיברנו.</p>
+        <p className={tone === 'onBand' ? 'text-label text-ink' : 'text-label text-ink-soft'}>
+          לא קובעות כלום לפני שדיברנו.
+        </p>
       )}
     </div>
   )

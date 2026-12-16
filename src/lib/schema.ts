@@ -33,7 +33,10 @@ import {
   CLINIC_CITY,
   CLINIC_COUNTRY,
   CLINIC_PHONE,
+  CLINIC_LAT,
+  CLINIC_LNG,
   INSTAGRAM_URL,
+  absoluteUrl,
 } from '@/lib/site'
 
 const CLINIC_ID = `${SITE_URL}/#clinic`
@@ -55,8 +58,24 @@ const WEBSITE_ID = `${SITE_URL}/#website`
 // recommends over plain `Organization` for a clinic/studio/agency.
 // `telephone` is ניקול's number (site.ts `CLINIC_PHONE`) — structured data
 // only; the page itself shows no phone and has no `tel:` link, because the
-// funnel is WhatsApp-first. No `openingHoursSpecification` (not provided),
-// no `priceRange`, no `offers`.
+// funnel is WhatsApp-first.
+//
+// ── One field still missing, blocked on two facts (14/12/2026) ──
+//
+// `openingHoursSpecification`: ניקול gave "אמצע שבוע עד השעה 20" and
+//   "שבת לא זמינה" on 01/12/2026. That is a closing time and one closed day
+//   — not enough. Still needed: what time she OPENS, and what happens on
+//   Friday ("אמצע שבוע" does not say). Both are claims about a real
+//   business's availability, so neither is guessed.
+//
+// `priceRange`: deliberately absent, and note it is NOT the same as putting
+//   a price on the page — it is a symbolic band ("₪₪") visible only to
+//   engines. Kim's call, not taken yet. The no-price decision itself is
+//   documented at the top of src/components/sections/Faq.tsx.
+//
+// `aggregateRating`/`review`: deliberately absent. Google dropped support for
+//   self-serving review markup about your own business, so the four real
+//   testimonials stay page content only.
 export const professionalServiceJsonLd = {
   '@type': 'ProfessionalService',
   '@id': CLINIC_ID,
@@ -71,10 +90,37 @@ export const professionalServiceJsonLd = {
     addressLocality: CLINIC_CITY,
     addressCountry: CLINIC_COUNTRY,
   },
+  // Added 14/12/2026. Decoded from the Plus Code Kim read off Google Maps —
+  // the derivation and the verification live on the constants in site.ts.
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: CLINIC_LAT,
+    longitude: CLINIC_LNG,
+  },
   areaServed: {
     '@type': 'City',
     name: CLINIC_CITY,
   },
+  // Added 14/12/2026 (GEO audit). schema.org recommends `image` on a local
+  // business and we had none. Three real photographs of the clinic, not the
+  // share card: the room twice and ניקול inside it. Absolute URLs, so they
+  // follow SITE_URL when the domain lands.
+  image: [
+    absoluteUrl('/images/room-empty-1200-gc.webp'),
+    absoluteUrl('/images/I-room-1920-g.webp'),
+    absoluteUrl('/images/about-1200-g.webp'),
+  ],
+  // Added 14/12/2026 (GEO audit). Without this an assistant could say where
+  // she is and who she is, but not what she actually does. The four names are
+  // verbatim from the copy ("דיקור, שיאצו, כוסות רוח ופורמולות צמחים").
+  // No per-service description: the page gives none, and inventing one would
+  // be a claim about a real practice.
+  makesOffer: [
+    { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'דיקור', serviceType: 'רפואה סינית' } },
+    { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'שיאצו', serviceType: 'רפואה סינית' } },
+    { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'כוסות רוח', serviceType: 'רפואה סינית' } },
+    { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'פורמולות צמחים', serviceType: 'רפואה סינית' } },
+  ],
   founder: { '@id': PERSON_ID },
   employee: { '@id': PERSON_ID },
   sameAs: [INSTAGRAM_URL],
@@ -136,7 +182,9 @@ export const siteGraph = {
 
 // ── FAQPage ─────────────────────────────────────────────────────────────
 //
-// All seven Q&As, verbatim, from docs/nicole-page-copy-v11.md §8 (identical
+// All eight Q&As, verbatim. Seven come from docs/nicole-page-copy-v11.md §8
+// and the eighth ("יש מצבים שאת לא האדם הנכון?") from a WhatsApp exchange on
+// 01/12/2026 — it is NOT in the copy doc, so do not "restore" it away (identical
 // text also appears in design/out/brand.json sections.faq.items). This array
 // is intentionally private to schema.ts: if a later wave introduces a shared
 // FAQ content module for the visible section, keep both in sync by copying
@@ -171,6 +219,13 @@ const faqs: { q: string; a: string }[] = [
   {
     q: 'זה במקום רופא?',
     a: 'לא. רפואה סינית היא טיפול משלים. היא לא מחליפה בדיקות, אבחנות או טיפול רפואי, ואני תמיד אשמח שנעבוד לצד הגורמים המטפלים שלך.',
+  },
+  {
+    // Added 01/12/2026, mirroring Faq.tsx. Source is NOT the copy doc like
+    // the others, but a WhatsApp exchange in which ניקול approved the
+    // wording. The longer note lives on the same entry in Faq.tsx.
+    q: 'יש מצבים שאת לא האדם הנכון?',
+    a: 'יש. זה תלוי במה שעולה באבחון — אם מה שאת צריכה דורש מומחיות אחרת, או טיפול שאני לא נותנת, אני אומרת את זה ומפנה אותך הלאה. זה נדיר, ואני יודעת את זה רק מתוך השיחה והאבחון. אבל אם זה המצב, תשמעי את זה ממני.',
   },
 ]
 

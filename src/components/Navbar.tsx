@@ -1,7 +1,9 @@
 'use client'
 
 import { useState } from 'react'
+import WaveMark from '@/components/ui/WaveMark'
 import { WhatsAppLeadButton } from '@/components/WhatsAppLeadButton'
+import { WHATSAPP_PHONE, buildWhatsAppUrl, buildWhatsAppMessage } from '@/lib/whatsapp'
 
 /**
  * Fixed RTL navbar (landing mode: lives in page.tsx, PIC pattern).
@@ -31,19 +33,25 @@ interface NavbarProps {
 
 export default function Navbar({ brand, links }: NavbarProps) {
   const [open, setOpen] = useState(false)
-
   return (
-    <header className="fixed top-0 inset-x-0 z-50 border-b border-black/5 bg-bg/90 backdrop-blur-md">
-      <div className="max-w-7xl mx-auto h-16 px-4 sm:px-8 flex items-center justify-between">
-        {/* Brand — sits at the start (right) in RTL */}
-        <span className="font-display font-bold tracking-tight text-ink select-none">
-          {brand}
-        </span>
+    <header className="fixed top-0 inset-x-0 z-50 bg-ground">
+      <div className="relative max-w-voice mx-auto h-16 px-4 md:px-8 flex items-center justify-between">
+        {/* Brand — sits at the start (right) in RTL.
+            הגל לפני השם, כלומר מימינו, כמו בלוגו המקורי. */}
+        <a href="#hero" className="flex select-none items-center gap-3" aria-label={brand}>
+          <WaveMark className="h-5 w-7 flex-none" />
+          <span className="font-display font-semibold text-ink">{brand}</span>
+        </a>
 
-        {/* Desktop links (center) */}
-        <nav className="hidden md:flex gap-8 flex-1 justify-center">
+        {/* Desktop links (center).
+            lg ולא md (26/11/2026): עם חמישה פריטים md עבד, ועם
+            שבעה הוא נשבר. נמדד ב-768 - הקישורים נגעו גם במותג וגם
+            ב-CTA, ניגוד 0 משני הצדדים. ב-1024 נשארו 23px, וב-1440
+            יש 143. אז הסרגל האופקי מתחיל ב-lg, ומתחתיו ההמבורגר
+            שכבר קיים לוקח את התפקיד. */}
+        <nav className="hidden lg:flex gap-6 flex-1 justify-center">
           {links.map((l) => (
-            <a key={l.href} href={l.href} className="text-ink hover:text-primary transition-colors">
+            <a key={l.href} href={l.href} className="text-ink transition-colors hover:text-lavender">
               {l.label}
             </a>
           ))}
@@ -53,17 +61,22 @@ export default function Navbar({ brand, links }: NavbarProps) {
             The wrapper does the responsive hiding: WhatsAppLeadButton's own
             root carries `inline-flex`, which beats a `hidden` passed through
             className, so hiding has to happen on an element outside it. */}
-        <div className="hidden md:block">
-          <WhatsAppLeadButton
-            showSubtext={false}
-            buttonClassName="px-5 py-2 text-sm shadow-sm"
-          />
-        </div>
+        {/* A text link, not a fifth filled button. The primary style appears
+            exactly once on the page — in the hero — which is the only way it
+            keeps meaning anything. */}
+        <a
+          href={buildWhatsAppUrl(WHATSAPP_PHONE, buildWhatsAppMessage())}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hidden text-ink underline underline-offset-4 transition-opacity hover:opacity-70 lg:block"
+        >
+          בואי נדבר
+        </a>
 
         {/* Mobile hamburger */}
         <button
           type="button"
-          className="md:hidden text-ink text-2xl leading-none"
+          className="lg:hidden -me-2 flex h-11 w-11 items-center justify-center text-h3 text-ink"
           aria-label="תפריט"
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
@@ -74,12 +87,12 @@ export default function Navbar({ brand, links }: NavbarProps) {
 
       {/* Mobile menu */}
       {open && (
-        <nav className="md:hidden bg-surface px-4 py-4 flex flex-col gap-4">
+        <nav className="lg:hidden bg-ground px-4 py-4 flex flex-col gap-4">
           {links.map((l) => (
             <a
               key={l.href}
               href={l.href}
-              className="text-ink hover:text-primary transition-colors"
+              className="text-ink hover:text-lavender transition-colors"
               onClick={() => setOpen(false)}
             >
               {l.label}

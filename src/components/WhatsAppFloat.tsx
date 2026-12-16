@@ -40,7 +40,18 @@ const WhatsAppIcon = () => (
 
 // Regions the float must never sit on top of. Add a selector here and the
 // float stays out of its way — no layout change needed.
-const KEEP_OUT_SELECTORS = ['footer', '#faq']
+//
+// Keep an eye on the length of this list. At four or five selectors the float
+// is hidden over most of the page, and the honest conclusion is not "add
+// another selector" but "this button may not be earning its place" — at that
+// point reconsider the floating button itself rather than patching around it.
+//
+//   footer   — never cover the legal disclaimer.
+//   #faq     — it sat on the accordion rows and stole taps (measured).
+//   #session — it covered the end of a line in the step text at 360px. Not a
+//              mis-tap, but this page is read by people with migraines and
+//              dizziness; obscured text is a real cost here.
+const KEEP_OUT_SELECTORS = ['footer', '#faq', '#session']
 
 // Small threshold so the float doesn't flicker on and off around the exact
 // edge of a region.
@@ -86,7 +97,7 @@ export function WhatsAppFloat({
       aria-label="בואי נדבר בוואטסאפ עם ניקול בן מלך"
       aria-hidden={hidden}
       tabIndex={hidden ? -1 : 0}
-      className={`fixed z-40 flex h-14 w-14 items-center justify-center rounded-full bg-accent text-white shadow-lg transition-all duration-300 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${
+      className={`fixed z-40 flex h-14 w-14 items-center justify-center rounded-full bg-lavender text-ground shadow-float transition-all duration-300 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lavender focus-visible:ring-offset-2 ${
         hidden ? 'pointer-events-none translate-y-4 opacity-0' : 'opacity-100'
       } ${className}`}
       style={{

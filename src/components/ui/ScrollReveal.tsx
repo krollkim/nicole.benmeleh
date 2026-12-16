@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, ReactNode } from 'react'
-import { gsap, REDUCED_MOTION_QUERY } from '@/lib/gsap'
+import { gsap, REDUCED_MOTION_QUERY, ALWAYS_MATCHES } from '@/lib/gsap'
 
 interface ScrollRevealProps {
   children: ReactNode
@@ -51,7 +51,7 @@ export default function ScrollReveal({ children, className = '' }: ScrollRevealP
     const mm = gsap.matchMedia()
 
     mm.add(
-      { reduce: REDUCED_MOTION_QUERY },
+      { reduce: REDUCED_MOTION_QUERY, base: ALWAYS_MATCHES },
       (context) => {
         const { reduce } = context.conditions as { reduce: boolean }
 
@@ -62,11 +62,11 @@ export default function ScrollReveal({ children, className = '' }: ScrollRevealP
 
         gsap.fromTo(
           el,
-          { opacity: 0, y: 30 },
+          { opacity: 0, y: 16 },
           {
             opacity: 1,
             y: 0,
-            duration: 0.55,
+            duration: 0.9,
             ease: 'power2.out',
             scrollTrigger: {
               trigger: el,

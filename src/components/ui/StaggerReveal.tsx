@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, ReactNode } from 'react'
-import { gsap, REDUCED_MOTION_QUERY } from '@/lib/gsap'
+import { gsap, REDUCED_MOTION_QUERY, ALWAYS_MATCHES } from '@/lib/gsap'
 
 interface StaggerRevealProps {
   children: ReactNode
@@ -71,7 +71,7 @@ export default function StaggerReveal({
     const mm = gsap.matchMedia()
 
     mm.add(
-      { reduce: REDUCED_MOTION_QUERY },
+      { reduce: REDUCED_MOTION_QUERY, base: ALWAYS_MATCHES },
       (context) => {
         const { reduce } = context.conditions as { reduce: boolean }
 
@@ -92,8 +92,8 @@ export default function StaggerReveal({
               start: 'top 88%',
               toggleActions: 'play none none none',
             },
-            duration: 0.7,
-            y: 30,
+            duration: 0.9,
+            y: 16,
             opacity: 0,
             ease: 'power2.out',
             delay: (i % columns) * stagger,

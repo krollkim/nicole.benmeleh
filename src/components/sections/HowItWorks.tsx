@@ -32,25 +32,48 @@ import { WhatsAppLeadButton } from '@/components/WhatsAppLeadButton'
  */
 export default function HowItWorks() {
   return (
-    <section id="howitworks" className="bg-bg">
-      <div className="px-4 py-16 sm:px-6 md:py-24">
-        <div className="mx-auto max-w-3xl">
-          <ScrollReveal className="flex flex-col items-start gap-6 text-start">
-            <h2 className="font-display text-3xl font-medium leading-tight text-ink sm:text-4xl">
+    <section id="howitworks" className="w-full bg-honey">
+      <div className="px-4 py-24 md:px-8 md:py-32">
+        <div className="mx-auto w-full max-w-measure-wide text-center">
+          <ScrollReveal className="flex flex-col items-center gap-8 text-center">
+            <h2 className="font-display text-h2 font-medium text-ink">
               אין פה כפתור &quot;קבעי תור&quot;
             </h2>
 
-            <p className="text-base leading-relaxed text-ink">
+            <p className="max-w-measure-wide text-body text-ink">
               כשאת כותבת לי בוואטסאפ, אנחנו קודם כל מדברות. את מספרת לי מה קורה, אני שואלת,
               לפעמים אנחנו עוברות לשיחת טלפון.
             </p>
 
-            <p className="text-base leading-relaxed text-ink">
-              רק אחרי שהבנו אם אני האדם הנכון בשבילך — נקבע מפגש. אם אני חושבת שלא, אני אגיד לך
+            <p className="max-w-measure-wide text-body text-ink">
+              רק אחרי שהבנו אם אני האדם הנכון בשבילך, נקבע מפגש. אם אני חושבת שלא, אני אגיד לך
               את זה.
             </p>
 
-            <WhatsAppLeadButton className="mt-2" />
+            {/* היה כאן לינק, בנימוק ש"הסקשן שמתווכח נגד משפך הזמנות לא
+                צריך לצעוק הכי חזק". הנימוק היה שגוי: הסקשן מתווכח נגד
+                יומן, לא נגד לדבר — והכפתור אומר בדיוק את הפעולה שהוא
+                טוען בעדה. זה הרגע שכל הדף בנוי אליו, והוא קיבל את
+                הטיפול החלש ביותר בעמוד.
+
+                showSubtext דלוק כאן ורק כאן: "לא קובעות כלום לפני
+                שדיברנו" היא התזה של הסקשן הזה. */}
+            <div className="mt-2">
+              {/* lavender-press ולא lavender, וזו לא בחירה אסתטית:
+                  לבנדר על הדבש נמדד 2.89:1, ו-WCAG 1.4.11 דורש 3:1
+                  לרכיב ממשק — הכפתור לא נקרא כאלמנט נפרד מהפס.
+                  lavender-press נותן 3.65 ועובר. הוא כבר בפלטה כגוון
+                  הלחיצה של אותו כפתור, כלומר לא צבע חדש ולא סגנון שני.
+                  ההבדל בעין זניח; המדידה לא.
+
+                  זה הסקשן האחרון בדף מאז 09/10/2026, אז הכפתור הזה הוא
+                  הדבר האחרון שהיא רואה. */}
+              <WhatsAppLeadButton
+                funnel="howitworks"
+                tone="onBand"
+                buttonClassName="bg-lavender-press text-lead px-10 py-4"
+              />
+            </div>
           </ScrollReveal>
         </div>
       </div>
