@@ -5,13 +5,13 @@ import { gsap, REDUCED_MOTION_QUERY, ALWAYS_MATCHES } from '@/lib/gsap'
 
 /**
  * The page's single image-reveal language: a clip-path inset that opens from
- * the centre outward. Extends the gsap-scroll-reveal family — same engine,
+ * the centre outward. Extends the gsap-scroll-reveal family - same engine,
  * same matchMedia/REDUCED_MOTION_QUERY convention.
  *
  * clip-path instead of opacity, on purpose. A fading photo reads as the photo
  * itself being uncertain; an opening frame reads as the frame revealing a
  * photo that was always there. It also keeps images off the opacity property
- * entirely, which is what the surrounding ScrollReveal/StaggerReveal own — so
+ * entirely, which is what the surrounding ScrollReveal/StaggerReveal own - so
  * an image can sit inside either without two owners fighting over one value.
  *
  * Every image on the page gets this same reveal so it reads as one language,

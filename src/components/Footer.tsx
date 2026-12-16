@@ -11,7 +11,7 @@ export interface FooterProps {
  * הפוטר. מבוסס על design/export-footer-3b מקלוד דיזיין, בצבעים שלנו.
  *
  * ── ה-cap ──
- * רצועת דבש בראש הפוטר עם פינות תחתונות מעוגלות. היא לא מחיצה — היא
+ * רצועת דבש בראש הפוטר עם פינות תחתונות מעוגלות. היא לא מחיצה - היא
  * ההמשך של סקשן 8, שהוא פס דבש ברוחב מלא. הדבש זורם מהסקשן אל הפוטר
  * ומתעגל פנימה, ואז מתגלה הדיו שמתחתיו.
  *
@@ -26,7 +26,7 @@ export interface FooterProps {
  * מיפיתי אותו קודם ל-ink וזו הייתה טעות: ink הוא גוון 0°, כלומר חום,
  * והסגול הוא כל הסיבה שבחרנו ב-3B.
  *
- * ולא אפשר היה פשוט להשתמש בלבנדרים הקיימים — טקסט ground/70 נמדד
+ * ולא אפשר היה פשוט להשתמש בלבנדרים הקיימים - טקסט ground/70 נמדד
  * 3.43 על lavender ו-4.13 על lavender-press, שניהם נופלים מ-4.5.
  * על lavender-deep הוא 5.87.
  *
@@ -36,7 +36,7 @@ export interface FooterProps {
  *
  * ── הפוטר ברוחב מלא ──
  * ה-cap מעוגל, הפוטר עצמו לא. זה שומר על הכלל "פס ברוחב מלא שמחלק
- * את העמוד" — פאנל צף היה שובר אותו.
+ * את העמוד" - פאנל צף היה שובר אותו.
  */
 export default function Footer({ brand, tagline, disclaimer }: FooterProps) {
   const year = new Date().getFullYear()
@@ -63,7 +63,7 @@ export default function Footer({ brand, tagline, disclaimer }: FooterProps) {
             <span className="font-semibold">קליניקת &quot;בית מרפא&quot;</span>
             {/* הסוגריים הן הכוונה לאדם, ולכן הן כאן ורק כאן.
                 ב-JSON-LD השדה streetAddress נשאר 'אחד העם 89' נקי
-                (site.ts:33 → schema.ts:70) — גוגל מצליב NAP מול
+                (site.ts:33 → schema.ts:70) - גוגל מצליב NAP מול
                 ציטוטים אחרים, והערת הכוונה בתוך שדה כתובת שוברת
                 את ההצלבה. */}
             <span className="text-ground/70">אחד העם 89 (פינת החשמונאים), תל אביב</span>
@@ -98,7 +98,7 @@ export default function Footer({ brand, tagline, disclaimer }: FooterProps) {
             </a>
           </div>
 
-          {/* הבקשה. הכפתור הוא קרם מלא על הסגול — 10.12:1 מול הפאנל,
+          {/* הבקשה. הכפתור הוא קרם מלא על הסגול - 10.12:1 מול הפאנל,
               כלומר הדבר הבהיר ביותר בפוטר. הכיתוב עליו הוא דיו: 14.87
               על הקרם, ו-8.32 על הדבש ב-hover. שניהם לא תלויים בפאנל. */}
           <div className="flex md:justify-end">

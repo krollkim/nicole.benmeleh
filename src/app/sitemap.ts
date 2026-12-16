@@ -2,9 +2,9 @@ import type { MetadataRoute } from 'next'
 import { absoluteUrl } from '@/lib/site'
 
 /**
- * app/sitemap.ts — Next generates /sitemap.xml from this.
+ * app/sitemap.ts - Next generates /sitemap.xml from this.
  *
- * This is a single-page site (one URL, in-page anchors only) — the sitemap
+ * This is a single-page site (one URL, in-page anchors only) - the sitemap
  * has exactly one entry. If a later wave adds real sub-routes (e.g. legal
  * pages), add them here.
  */

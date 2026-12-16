@@ -14,18 +14,18 @@ export { ScrollTrigger }
  * True when the user has requested reduced motion (OS/browser setting).
  * Components in src/components/ui/* use gsap.matchMedia() with this same
  * query so entrance animations are skipped in favour of the final resting
- * state — no fade/slide, content is just present.
+ * state - no fade/slide, content is just present.
  */
 export const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
 
 /**
  * Always-true media query, to be paired with REDUCED_MOTION_QUERY.
  *
- * WHY THIS EXISTS — this bug silently disabled every reveal on the page:
+ * WHY THIS EXISTS - this bug silently disabled every reveal on the page:
  * `gsap.matchMedia().add(conditions, cb)` only invokes `cb` when AT LEAST ONE
  * condition MATCHES. A context registered with just
  * `{ reduce: '(prefers-reduced-motion: reduce)' }` therefore never runs on a
- * normal browser — the query is false, no condition matches, the callback is
+ * normal browser - the query is false, no condition matches, the callback is
  * never called, and the animation it guards never happens. Nothing throws and
  * nothing logs; the page simply renders static and looks "fine".
  *
@@ -38,7 +38,7 @@ export const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
  *   })
  *
  * A context that already carries a condition which matches (e.g. an
- * `isDesktop` breakpoint) does not need it — that is why PinnedSequence's pin
+ * `isDesktop` breakpoint) does not need it - that is why PinnedSequence's pin
  * worked while every plain reveal silently did not.
  */
 export const ALWAYS_MATCHES = '(min-width: 0px)'

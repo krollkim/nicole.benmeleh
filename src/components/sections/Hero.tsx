@@ -2,7 +2,7 @@ import Image from 'next/image'
 import { WhatsAppLeadButton } from '@/components/WhatsAppLeadButton'
 
 /**
- * סקשן 1 — Hero. Full-bleed photograph, the heading sitting quietly on it.
+ * סקשן 1 - Hero. Full-bleed photograph, the heading sitting quietly on it.
  *
  * PATTERN: salondhomme.nl, a one-practitioner skin clinic. The photograph is
  * the hero. There is no text column beside it, which is the whole point: a
@@ -11,13 +11,13 @@ import { WhatsAppLeadButton } from '@/components/WhatsAppLeadButton'
  *
  * THE PHOTOGRAPH: hero-window, shot 27/09/2026. ניקול drawing the curtain,
  * the tree filling the window behind her. This slot was blocked from the very
- * first build — every earlier photograph showed a treatment in progress, and
+ * first build - every earlier photograph showed a treatment in progress, and
  * four different layouts were built and rejected trying to work around it.
  *
  * IT BREAKS THE SCENE/CLOSE-UP RULE ON PURPOSE, and the exception is recorded
  * in scripts/design-loop/rules.mjs. The rule says a scene cannot survive a
  * crop this wide: shot at 0.75, shown full-bleed at 1.58. It survives here for
- * one specific reason — the subject is the TREE, and the tree spans the whole
+ * one specific reason - the subject is the TREE, and the tree spans the whole
  * frame horizontally, so a wide crop removes sky and floor rather than the
  * subject. That was checked on screen before the exception was written.
  *
@@ -41,7 +41,7 @@ export default function Hero() {
   return (
     <section id="hero" className="w-full overflow-hidden pb-16 lg:py-24">
       {/* הפיצול מתחיל ב-md ולא ב-lg. בגרסה הקודמת טור אחד נמשך עד 1024,
-          ושם התמונה הוצגה 1023x540 — יחס 1.89 מול 0.75 מקורי, מתיחה של
+          ושם התמונה הוצגה 1023x540 - יחס 1.89 מול 0.75 מקורי, מתיחה של
           פי 2.5 כשהכלל עוצר ב-1.6. הטווח 600–1023 היה שבור.
 
           הטור של הטקסט רחב יותר ב-md (58%) כי שם ה-Display הוא 54px
@@ -69,7 +69,7 @@ export default function Hero() {
             {/* ממורכז במובייל, בתחילת השורה מ-md. md הוא בדיוק הברייקפוינט
                 שבו ההירו מתפצל לשני טורים, אז זה חל על מצב הטור היחיד.
 
-                היה כאן בלוק רגיל, והכפתור מרונדר כ-inline-flex — כלומר
+                היה כאן בלוק רגיל, והכפתור מרונדר כ-inline-flex - כלומר
                 נוחת בתחילת השורה, ימין ב-RTL, בכל רוחב. align="start"
                 לא נוגע בזה: הוא מיישר בתוך העמודה של הכפתור, לא את
                 הכפתור בתוך הכרטיס. */}
@@ -91,11 +91,11 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* החדר הריק. הטור יוצא בערך 750x740, יחס 1.01, מול 0.75 מקורי —
+        {/* החדר הריק. הטור יוצא בערך 750x740, יחס 1.01, מול 0.75 מקורי -
             שינוי של פי 1.35, בתוך כלל ה-1.6. ברוחב מלא זה היה פי 2.4. */}
         {/* 60svh ולא 72: ב-390x844 הגובה הכולל הוא נאבבר 65 + תמונה
             פחות 80 של החפיפה + הכרטיס. ב-72svh הכפתור נפל מתחת לקיפול,
-            והקהל מגיע מאינסטגרם — ההנעה לפעולה חייבת להיראות בלי גלילה. */}
+            והקהל מגיע מאינסטגרם - ההנעה לפעולה חייבת להיראות בלי גלילה. */}
         <div className="relative order-1 h-[60svh] w-full overflow-hidden lg:order-2 lg:h-[82vh]">
           <Image
             src="/images/room-empty-1200-gc.webp"

@@ -5,27 +5,27 @@ import { WHATSAPP_PHONE, WHATSAPP_FUNNEL, buildWhatsAppUrl, buildWhatsAppMessage
 /**
  * Inline WhatsApp CTA used inside content sections (Hero, section 7, section 9).
  *
- * The label and sub-line are fixed, verbatim copy — they are intentionally
+ * The label and sub-line are fixed, verbatim copy - they are intentionally
  * NOT exposed as children/props, so this component can't drift from the
  * approved copy ("בואי נדבר בוואטסאפ" / "לא קובעות כלום לפני שדיברנו.").
- * This page never has a "קבעי תור" (book now) button — only "let's talk."
+ * This page never has a "קבעי תור" (book now) button - only "let's talk."
  */
 export interface WhatsAppLeadButtonProps {
   /** International digits only, e.g. 972523055110. Defaults to WHATSAPP_PHONE. */
   phone?: string
   /** Funnel/source label folded into the prefilled message. Defaults to WHATSAPP_FUNNEL. */
   funnel?: string
-  /** Override the prefilled message entirely. Must stay short, warm, neutral — no price, no promises. */
+  /** Override the prefilled message entirely. Must stay short, warm, neutral - no price, no promises. */
   message?: string
   /**
    * הקשר הצבע של שורת המשנה.
    *
-   * 'default' — טקסט משני על הקרקע הקרמית. נמדד 5.40:1.
-   * 'onBand'  — על פס צבע ברוחב מלא, כלומר הדבש בסקשן 7. שם
+   * 'default' - טקסט משני על הקרקע הקרמית. נמדד 5.40:1.
+   * 'onBand'  - על פס צבע ברוחב מלא, כלומר הדבש בסקשן 7. שם
    *             text-ink-soft נותן 3.02:1 ונופל, ולכן השורה עוברת
    *             לדיו מלא: 8.32:1.
    *
-   * החליף את 'onImage', שהיה ענף מת — הוא לא הועבר מאף מקום, והוא
+   * החליף את 'onImage', שהיה ענף מת - הוא לא הועבר מאף מקום, והוא
    * נתן text-ground/85 שנמדד 4.24:1 ונפל גם הוא. הוא נכתב לכפתור
    * שיושב על תצלום, וההירו ויתר על הסקרים.
    */
@@ -38,7 +38,7 @@ export interface WhatsAppLeadButtonProps {
    * 'center' keeps the historical behaviour. 'start' exists because the
    * centred sub-line lands 39px inside the content column: the wrapper centres
    * it under the BUTTON, not under the column, so in a left-aligned text block
-   * it reads as a stray indent. Passing a className cannot fix this — items-center
+   * it reads as a stray indent. Passing a className cannot fix this - items-center
    * and items-start carry equal specificity and the winner depends on stylesheet
    * order, not on the order they are written in.
    */

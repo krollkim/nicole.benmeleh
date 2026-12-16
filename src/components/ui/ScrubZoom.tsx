@@ -5,15 +5,15 @@ import { gsap, REDUCED_MOTION_QUERY, ALWAYS_MATCHES } from '@/lib/gsap'
 
 /**
  * A very slow scale + drift tied to scroll position, for the big room
- * photographs. Extends the gsap-scroll-reveal family — same engine, same
+ * photographs. Extends the gsap-scroll-reveal family - same engine, same
  * matchMedia/REDUCED_MOTION_QUERY convention.
  *
  * This is the "light changes, elements do not enter" idea. Nothing appears,
  * nothing slides in; the room simply breathes as you move through it. The
- * numbers are deliberately at the edge of noticeable — if you can watch it
+ * numbers are deliberately at the edge of noticeable - if you can watch it
  * happening as an animation, it is too much.
  *
- * LCP SAFETY — the reason this starts at rest:
+ * LCP SAFETY - the reason this starts at rest:
  * the hero photograph is the largest paint on the page. It therefore begins at
  * scale 1 with no offset and no opacity change, so the first frame is the
  * finished frame and nothing here delays it. The movement only exists once the

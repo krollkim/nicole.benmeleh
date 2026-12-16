@@ -12,8 +12,8 @@ import { WHATSAPP_PHONE, WHATSAPP_FUNNEL, buildWhatsAppUrl, buildWhatsAppMessage
  * CalendarCTA pattern from the lead-capture skill (IntersectionObserver on
  * the footer), generalised to a list of selectors:
  *
- *   footer — so it never covers the legal disclaimer on small screens.
- *   #faq   — measured overlap at 360px: the 56px circle sat on top of the
+ *   footer - so it never covers the legal disclaimer on small screens.
+ *   #faq   - measured overlap at 360px: the 56px circle sat on top of the
  *            accordion rows (~1095px² over "כמה טיפולים אני צריכה?"), so a
  *            tap near the end of a question row opened WhatsApp instead of
  *            the answer. Hiding beats moving the button: it fixes every
@@ -27,7 +27,7 @@ export interface WhatsAppFloatProps {
   phone?: string
   /** Funnel/source label folded into the prefilled message. Defaults to WHATSAPP_FUNNEL. */
   funnel?: string
-  /** Override the prefilled message entirely. Must stay short, warm, neutral — no price, no promises. */
+  /** Override the prefilled message entirely. Must stay short, warm, neutral - no price, no promises. */
   message?: string
   className?: string
 }
@@ -39,16 +39,16 @@ const WhatsAppIcon = () => (
 )
 
 // Regions the float must never sit on top of. Add a selector here and the
-// float stays out of its way — no layout change needed.
+// float stays out of its way - no layout change needed.
 //
 // Keep an eye on the length of this list. At four or five selectors the float
 // is hidden over most of the page, and the honest conclusion is not "add
-// another selector" but "this button may not be earning its place" — at that
+// another selector" but "this button may not be earning its place" - at that
 // point reconsider the floating button itself rather than patching around it.
 //
-//   footer   — never cover the legal disclaimer.
-//   #faq     — it sat on the accordion rows and stole taps (measured).
-//   #session — it covered the end of a line in the step text at 360px. Not a
+//   footer   - never cover the legal disclaimer.
+//   #faq     - it sat on the accordion rows and stole taps (measured).
+//   #session - it covered the end of a line in the step text at 360px. Not a
 //              mis-tap, but this page is read by people with migraines and
 //              dizziness; obscured text is a real cost here.
 const KEEP_OUT_SELECTORS = ['footer', '#faq', '#session']

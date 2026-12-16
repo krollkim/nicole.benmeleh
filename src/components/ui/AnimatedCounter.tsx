@@ -18,7 +18,7 @@ interface AnimatedCounterProps {
  *
  * This is a standalone element (a <span>), not a wrapper around other
  * animated content, so the double-opacity trap that applies to ScrollReveal /
- * StaggerReveal does not apply here — it never nests inside them.
+ * StaggerReveal does not apply here - it never nests inside them.
  *
  * This is the ONE place this kit deliberately uses IntersectionObserver
  * instead of ScrollTrigger: it's a fire-once, self-contained reveal (not a

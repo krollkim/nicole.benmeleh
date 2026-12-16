@@ -6,19 +6,19 @@ import { gsap, REDUCED_MOTION_QUERY, ALWAYS_MATCHES } from '@/lib/gsap'
 interface StaggerRevealProps {
   children: ReactNode
   className?: string
-  /** Grid columns — resets the stagger each row (cascade effect). */
+  /** Grid columns - resets the stagger each row (cascade effect). */
   columns?: number
   /** Delay between cards within a row (seconds). Default 0.15. */
   stagger?: number
 }
 
 /**
- * Card "wave" reveal — each direct child is animated as one staggered item.
+ * Card "wave" reveal - each direct child is animated as one staggered item.
  *
- * USAGE — right vs wrong (double-opacity trap):
+ * USAGE - right vs wrong (double-opacity trap):
  *
  *   // RIGHT: heading revealed by ScrollReveal, grid revealed separately by
- *   // this component. Two owners, two elements — no conflict.
+ *   // this component. Two owners, two elements - no conflict.
  *   <ScrollReveal><h2>הכותרת</h2></ScrollReveal>
  *   <StaggerReveal columns={3} stagger={0.15} className="grid grid-cols-1 md:grid-cols-3 gap-6">
  *     <Card /><Card /><Card />
@@ -40,18 +40,18 @@ interface StaggerRevealProps {
  * Mechanism: each card has its OWN GSAP ScrollTrigger (`trigger: card`,
  * `start: 'top 88%'`, `toggleActions: 'play none none none'`), so it stays
  * glued to scroll and feels smooth (IntersectionObserver was tried here
- * previously and felt detached/"stuck" — do not swap engines).
+ * previously and felt detached/"stuck" - do not swap engines).
  *
  * Within a row the cards cascade by `(i % columns) * stagger`, so the delay
  * resets each row instead of accumulating a long tail.
  *
  * RTL: cards animate in DOM order. In an RTL grid the first DOM child sits
  * on the right, so the wave flows right→left (natural Hebrew reading
- * direction) with no extra config. Only `y`/`opacity` are animated — no `x`
+ * direction) with no extra config. Only `y`/`opacity` are animated - no `x`
  * movement, so there is nothing direction-sensitive to get wrong.
  *
  * Reduced motion: when `prefers-reduced-motion: reduce` is set, all cards
- * render in their final state immediately — no stagger/slide is played.
+ * render in their final state immediately - no stagger/slide is played.
  */
 export default function StaggerReveal({
   children,

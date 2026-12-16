@@ -1,6 +1,6 @@
 /**
  * Shared WhatsApp link/message builder for the WhatsApp-only lead-capture
- * flow on this site. No backend, no Sheets — the visitor's tap opens a
+ * flow on this site. No backend, no Sheets - the visitor's tap opens a
  * wa.me chat with ניקול directly.
  *
  * Used by: src/components/WhatsAppFloat.tsx, src/components/WhatsAppLeadButton.tsx
@@ -28,10 +28,10 @@ export function buildWhatsAppUrl(phone: string, message?: string): string {
 
 /**
  * Short, warm, neutral prefilled message. Deliberately makes no promises,
- * mentions no price, and does not claim any result — the site's whole
+ * mentions no price, and does not claim any result - the site's whole
  * premise is "we talk first, nothing is booked yet."
  *
- * ONE LINE, BY DECISION — do not re-add a funnel/source line.
+ * ONE LINE, BY DECISION - do not re-add a funnel/source line.
  * The message is sent in the visitor's own name, so it must not read like a
  * marketing tag someone put in her mouth. The attribution already lives in the
  * wording itself ("הגעתי מהאתר"). If funnel measurement is wanted later it

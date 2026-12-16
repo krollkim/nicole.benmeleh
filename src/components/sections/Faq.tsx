@@ -4,16 +4,16 @@ import ScrollReveal from '@/components/ui/ScrollReveal'
 import StaggerReveal from '@/components/ui/StaggerReveal'
 
 /**
- * Section 8 — "שאלות שחוזרות" (docs/nicole-page-copy-v11.md).
+ * Section 8 - "שאלות שחוזרות" (docs/nicole-page-copy-v11.md).
  *
  * All seven Q&As, verbatim, in doc order. Built as a native <details>/
- * <summary> accordion — no JS needed, keyboard-operable and correctly
+ * <summary> accordion - no JS needed, keyboard-operable and correctly
  * exposed to assistive tech out of the box.
  *
- * "את מטפלת רק בנשים?" — corrected from "אתה" in copy doc v1.3 (the source had
+ * "את מטפלת רק בנשים?" - corrected from "אתה" in copy doc v1.3 (the source had
  * a typo; the visitor asks in her own voice, so the address is female like the
  * rest of the page). The same string is mirrored in src/lib/schema.ts
- * (faqPageJsonLd) — if it ever changes again, change BOTH or the page and its
+ * (faqPageJsonLd) - if it ever changes again, change BOTH or the page and its
  * structured data desync.
  *
  * "כמה זה עולה?" deliberately answers with no price. DECIDED 01/12/2026
@@ -31,7 +31,7 @@ import StaggerReveal from '@/components/ui/StaggerReveal'
  *   the opposite argument that a number commoditises you. No study exists of
  *   a self-pay solo practitioner.
  *
- * The decision first rested on ANCHORING — she charged 250 and wanted to
+ * The decision first rested on ANCHORING - she charged 250 and wanted to
  * raise it, so publishing 250 would have fixed a public reference point on
  * the number she was leaving. THAT ARGUMENT IS GONE: on the evening of
  * 01/12/2026 she set her new price at 300. Recorded here so nobody later
@@ -48,10 +48,10 @@ import StaggerReveal from '@/components/ui/StaggerReveal'
  * REVISIT only on evidence, not on opinion: once the site has a domain and
  * analytics, a month with and a month without, counting WhatsApp enquiries.
  * If it is ever published, publish 300 as a floor ("מפגש בודד מ-300 ₪"),
- * never as a price list — the series is built after the diagnosis and
+ * never as a price list - the series is built after the diagnosis and
  * genuinely varies.
  *
- * The answer text is mirrored in src/lib/schema.ts faqPageJsonLd — if it
+ * The answer text is mirrored in src/lib/schema.ts faqPageJsonLd - if it
  * ever changes, change BOTH.
  */
 
@@ -82,13 +82,26 @@ const faqs: QA[] = [
     a: 'זה תלוי בסוג הטיפול ובסדרה שנבנה יחד. כתבי לי ונדבר על זה בפתיחות.',
   },
   {
-    // Known copy issue, intentionally preserved — see file header comment.
+    // Known copy issue, intentionally preserved - see file header comment.
     q: 'את מטפלת רק בנשים?',
     a: 'רוב מי שמגיע אליי הן נשים, ובעיקר בנושאים של פוריות, הריון ואיזון הורמונלי. אני מטפלת גם בגברים.',
   },
   {
     q: 'זה במקום רופא?',
     a: 'לא. רפואה סינית היא טיפול משלים. היא לא מחליפה בדיקות, אבחנות או טיפול רפואי, ואני תמיד אשמח שנעבוד לצד הגורמים המטפלים שלך.',
+  },
+  {
+    // נוסף 16/12/2026. המקור הוא שיחת וואטסאפ של קים עם ניקול:
+    // "המענה שלה זה בין שעה לשלוש". זה כל מה שהיא אמרה.
+    //
+    // התוספת "אם כתבת בשעה שאני בטיפול" ו"אני חוזרת לכל פנייה" הן
+    // ניסוח שלנו, לא ציטוט - שווה שניקול תאשר אותן במפורש.
+    //
+    // כאן ולא מתחת לכפתור בסקשן 8: קים ביקש שזה ייכנס כשאלה.
+    // התפקיד זהה - אישה שכותבת בלילה ולא מקבלת תשובה מתחילה לנחש,
+    // וחצי שעה של שקט נקראת כ"היא לא עונה". משפט אחד מנטרל את זה.
+    q: 'כמה זמן לוקח לך לחזור אליי?',
+    a: 'בדרך כלל בין שעה לשלוש. אם כתבת בשעה שאני בטיפול, זה ייקח קצת יותר - אבל אני חוזרת לכל פנייה.',
   },
   {
     // נוסף 01/12/2026. המקור אינו docs/nicole-page-copy-v11.md כמו שאר
@@ -103,7 +116,7 @@ const faqs: QA[] = [
     // נמצאות בתשובה עצמה - "נדיר" ו"רק מתוך השיחה והאבחון" - כדי
     // שהיא לא תתחייב ליותר ממה שהיא יכולה לעמוד בו.
     q: 'יש מצבים שאת לא האדם הנכון?',
-    a: 'יש. זה תלוי במה שעולה באבחון — אם מה שאת צריכה דורש מומחיות אחרת, או טיפול שאני לא נותנת, אני אומרת את זה ומפנה אותך הלאה. זה נדיר, ואני יודעת את זה רק מתוך השיחה והאבחון. אבל אם זה המצב, תשמעי את זה ממני.',
+    a: 'יש. זה תלוי במה שעולה באבחון - אם מה שאת צריכה דורש מומחיות אחרת, או טיפול שאני לא נותנת, אני אומרת את זה ומפנה אותך הלאה. זה נדיר, ואני יודעת את זה רק מתוך השיחה והאבחון. אבל אם זה המצב, תשמעי את זה ממני.',
   },
 ]
 
@@ -143,7 +156,7 @@ export default function Faq() {
 
                   {isPainQuestion && (
                     <>
-                      {/* PLACEHOLDER — no acupuncture/needle photo exists yet (assets map §"מה חסר", item 1).
+                      {/* PLACEHOLDER - no acupuncture/needle photo exists yet (assets map §"מה חסר", item 1).
                           Do NOT substitute another image. Remove this block when the real photo arrives. */}
                       <div
                         role="note"
@@ -167,7 +180,7 @@ export default function Faq() {
             הכפתור היה יושב אחרי אקורדיון, כלומר במיקום שמשתנה לפי כמה
             שאלות נפתחו · ה-FAQ הוא סקשן עיון ולא שכנוע, היא הגיעה
             אליו לחפש תשובה אחת · והוא יושב מיד לפני סקשן 8, שהוא
-            הבקשה — שתי בקשות במרחק מסך זו מזו. */}
+            הבקשה - שתי בקשות במרחק מסך זו מזו. */}
       </div>
     </section>
   )

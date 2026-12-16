@@ -10,12 +10,12 @@ import { gsap, REDUCED_MOTION_QUERY, ALWAYS_MATCHES } from '@/lib/gsap'
  *
  * Why scrub and not toggleActions: a toggle fires a fixed-length tween that
  * runs on its own clock, which reads as an element "flying in". Scrubbed, the
- * element is simply a little off-position and settles as you scroll — the
+ * element is simply a little off-position and settles as you scroll - the
  * movement belongs to the scroll, not to itself. Travel is deliberately small
  * (24–40px); more than that stops being a settle and becomes an entrance.
  *
  * RTL: `side` is LOGICAL, never left/right. The sign is derived from the
- * document's resolved direction at runtime rather than assumed — this is the
+ * document's resolved direction at runtime rather than assumed - this is the
  * one thing here that is easy to get backwards, so it is read from the DOM
  * and then confirmed visually.
  *

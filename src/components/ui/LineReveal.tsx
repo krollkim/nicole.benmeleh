@@ -5,7 +5,7 @@ import { gsap, ScrollTrigger, REDUCED_MOTION_QUERY, ALWAYS_MATCHES } from '@/lib
 
 /**
  * Reveals a sentence one VISUAL line at a time. Extends the gsap-scroll-reveal
- * family — same engine, same matchMedia/REDUCED_MOTION_QUERY convention.
+ * family - same engine, same matchMedia/REDUCED_MOTION_QUERY convention.
  *
  * There is no way to ask the browser for line boxes directly, so the text is
  * split into word spans and the words are grouped by their measured
@@ -19,7 +19,7 @@ import { gsap, ScrollTrigger, REDUCED_MOTION_QUERY, ALWAYS_MATCHES } from '@/lib
  * aria-label so assistive tech reads one clean sentence, not fragments.
  *
  * Copy safety: this component NEVER edits the text. It splits on spaces and
- * rejoins with the same spacing — what it renders is character-for-character
+ * rejoins with the same spacing - what it renders is character-for-character
  * the string it was given.
  */
 interface LineRevealProps {

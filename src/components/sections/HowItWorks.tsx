@@ -4,13 +4,13 @@ import ScrollReveal from '@/components/ui/ScrollReveal'
 import { WhatsAppLeadButton } from '@/components/WhatsAppLeadButton'
 
 /**
- * Section 7 — "מה קורה כשאת כותבת לי" (docs/nicole-page-copy-v11.md).
+ * Section 7 - "מה קורה כשאת כותבת לי" (docs/nicole-page-copy-v11.md).
  *
  * No repeating list here (heading + two paragraphs + CTA), so per the
  * scroll-reveal rule this is allowed to sit inside a single ScrollReveal.
  *
  * No image. H-band was tried here as a wide transitional band and removed:
- * its source is 1440×1920 — a portrait photo. Any horizontal band shows
+ * its source is 1440×1920 - a portrait photo. Any horizontal band shows
  * roughly a third of its height, so at 3/1 the window fell out of frame
  * entirely and at 21/9 with object-top it still read as a close-up of a
  * shoulder rather than as a space. No aspect ratio or object-position fixes
@@ -20,7 +20,7 @@ import { WhatsAppLeadButton } from '@/components/WhatsAppLeadButton'
  * need decoration. If a genuinely wide frame of the room is shot later, this
  * is where it goes.
  *
- * About "קבעי תור" in the heading: the heading is אין פה כפתור "קבעי תור" —
+ * About "קבעי תור" in the heading: the heading is אין פה כפתור "קבעי תור" -
  * the phrase in quotes is the thing this section exists to refuse, so naming
  * it is the point. That makes this the one place on the site where those
  * words appear on purpose.
@@ -52,7 +52,7 @@ export default function HowItWorks() {
 
             {/* היה כאן לינק, בנימוק ש"הסקשן שמתווכח נגד משפך הזמנות לא
                 צריך לצעוק הכי חזק". הנימוק היה שגוי: הסקשן מתווכח נגד
-                יומן, לא נגד לדבר — והכפתור אומר בדיוק את הפעולה שהוא
+                יומן, לא נגד לדבר - והכפתור אומר בדיוק את הפעולה שהוא
                 טוען בעדה. זה הרגע שכל הדף בנוי אליו, והוא קיבל את
                 הטיפול החלש ביותר בעמוד.
 
@@ -61,7 +61,7 @@ export default function HowItWorks() {
             <div className="mt-2">
               {/* lavender-press ולא lavender, וזו לא בחירה אסתטית:
                   לבנדר על הדבש נמדד 2.89:1, ו-WCAG 1.4.11 דורש 3:1
-                  לרכיב ממשק — הכפתור לא נקרא כאלמנט נפרד מהפס.
+                  לרכיב ממשק - הכפתור לא נקרא כאלמנט נפרד מהפס.
                   lavender-press נותן 3.65 ועובר. הוא כבר בפלטה כגוון
                   הלחיצה של אותו כפתור, כלומר לא צבע חדש ולא סגנון שני.
                   ההבדל בעין זניח; המדידה לא.

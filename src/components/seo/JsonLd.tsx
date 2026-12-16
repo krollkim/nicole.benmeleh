@@ -1,5 +1,5 @@
 /**
- * Renders a JSON-LD <script> tag. Server component — safe in layouts/pages.
+ * Renders a JSON-LD <script> tag. Server component - safe in layouts/pages.
  *
  * Usage:
  *   import JsonLd from '@/components/seo/JsonLd'

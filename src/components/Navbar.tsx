@@ -8,7 +8,7 @@ import { WHATSAPP_PHONE, buildWhatsAppUrl, buildWhatsAppMessage } from '@/lib/wh
 /**
  * Fixed RTL navbar (landing mode: lives in page.tsx, PIC pattern).
  *
- * The brand name is rendered as a <span>, never an <h1> — the page has
+ * The brand name is rendered as a <span>, never an <h1> - the page has
  * exactly one <h1>, in the hero section.
  *
  * The navbar CTA is the real <WhatsAppLeadButton />, not an anchor to
@@ -19,7 +19,7 @@ import { WHATSAPP_PHONE, buildWhatsAppUrl, buildWhatsAppMessage } from '@/lib/wh
  *
  * It therefore carries the `accent` colour like every other WhatsApp CTA.
  * That is inside the "accent is reserved for the WhatsApp CTA" rule, not an
- * exception to it — this IS a WhatsApp CTA.
+ * exception to it - this IS a WhatsApp CTA.
  */
 export interface NavLink {
   label: string
@@ -36,7 +36,7 @@ export default function Navbar({ brand, links }: NavbarProps) {
   return (
     <header className="fixed top-0 inset-x-0 z-50 bg-ground">
       <div className="relative max-w-voice mx-auto h-16 px-4 md:px-8 flex items-center justify-between">
-        {/* Brand — sits at the start (right) in RTL.
+        {/* Brand - sits at the start (right) in RTL.
             הגל לפני השם, כלומר מימינו, כמו בלוגו המקורי. */}
         <a href="#hero" className="flex select-none items-center gap-3" aria-label={brand}>
           <WaveMark className="h-5 w-7 flex-none" />
@@ -57,12 +57,12 @@ export default function Navbar({ brand, links }: NavbarProps) {
           ))}
         </nav>
 
-        {/* CTA — the real conversion. Compact: no subtext in the bar.
+        {/* CTA - the real conversion. Compact: no subtext in the bar.
             The wrapper does the responsive hiding: WhatsAppLeadButton's own
             root carries `inline-flex`, which beats a `hidden` passed through
             className, so hiding has to happen on an element outside it. */}
         {/* A text link, not a fifth filled button. The primary style appears
-            exactly once on the page — in the hero — which is the only way it
+            exactly once on the page - in the hero - which is the only way it
             keeps meaning anything. */}
         <a
           href={buildWhatsAppUrl(WHATSAPP_PHONE, buildWhatsAppMessage())}
