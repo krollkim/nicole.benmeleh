@@ -9,20 +9,31 @@
  * (final page copy, v1.2) and design/out/brand.json. Do not paraphrase.
  */
 
-// Production domain. Bought at GoDaddy on 16/12/2026.
+// Production domain. Bought at GoDaddy 16/12/2026.
 //
-// APEX, NOT www — deliberate, and it has to stay that way. GoDaddy's default
-// zone already carries `CNAME www -> nicolebenmeleh.com.`, so www resolves to
-// the apex instead of competing with it. Serving the same page on both
-// hostnames without one canonical origin splits ranking signals across two
-// URLs; this constant is what makes the apex the single answer.
+// WWW, NOT THE APEX — changed on 16/12 the same day it went live, and the
+// two halves have to stay in step:
+//   here        SITE_URL is the www host
+//   Netlify     www.nicolebenmeleh.com is the primary domain
+// If one says www and the other says apex, the canonical tag points at a URL
+// that 301s somewhere else. That is not fatal, but it asks Google to resolve
+// a contradiction on every crawl, and it is invisible in the browser.
+//
+// Why www: with DNS left at GoDaddy, Netlify's own docs recommend www as the
+// primary, because an apex needs an A record to a fixed IP (75.2.60.5) while
+// a subdomain gets a CNAME to their load balancer — and GoDaddy supports no
+// ALIAS/ANAME to close that gap. The apex was the original choice here purely
+// because it was already written in the code; Kim chose www on 16/12.
+//
+// DNS did NOT change for this. `A @ -> 75.2.60.5` stays, so the apex keeps
+// resolving and Netlify can 301 it to www.
 //
 // No trailing slash: absoluteUrl() concatenates, so a slash here would emit
-// `https://nicolebenmeleh.com//sitemap.xml`.
+// `https://www.nicolebenmeleh.com//sitemap.xml`.
 //
 // sitemap.ts, robots.ts, schema.ts (four @id values) and the metadata block
 // in layout.tsx all derive from this one constant.
-export const SITE_URL = 'https://nicolebenmeleh.com'
+export const SITE_URL = 'https://www.nicolebenmeleh.com'
 
 export const SITE_NAME = 'ניקול בן מלך'
 export const SITE_SHORT_NAME = 'ניקול בן מלך'

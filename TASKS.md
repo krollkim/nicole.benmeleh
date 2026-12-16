@@ -18,18 +18,14 @@
 
 <!-- status:start · נוצר ב-npm run status · אל תערוך ביד -->
 
-**תמונת מצב — 4 חסומים · 28 פתוחים · 19 בוצעו.**
+**תמונת מצב — 2 חסומים · 25 פתוחים · 23 בוצעו.**
 נגזר מהקובץ הזה ב-`npm run status`. הלוח המלא, עם חיפוש וסינון: `status.html`.
 
 ```mermaid
 flowchart RL
-  w0(["על קים"]):::who
-  w0 --> b1["לחבר את הדומיין ל-Netlify"]:::stop
-  w2(["על קלוד"]):::who
-  w2 --> b3["להסיר noindex"]:::stop
-  w4(["על ניקול"]):::who
-  w4 --> b5["openingHoursSpecification"]:::stop
-  w4 --> b6["זמן תגובה"]:::stop
+  w0(["על ניקול"]):::who
+  w0 --> b1["openingHoursSpecification"]:::stop
+  w0 --> b2["זמן תגובה"]:::stop
   classDef who fill:#3D3358,stroke:#3D3358,color:#F5EFE4
   classDef stop fill:#B3261E18,stroke:#B3261E,color:#201B1B
 ```
@@ -37,10 +33,10 @@ flowchart RL
 ```mermaid
 pie showData
   title פתוחים לפי בעלות
-  "קלוד" : 12
+  "קלוד" : 11
   "קים + קלוד" : 6
-  "קים" : 6
   "ניקול" : 4
+  "קים" : 4
 ```
 
 <!-- status:end -->
@@ -129,30 +125,41 @@ pie showData
       `SITE_URL` ב-[src/lib/site.ts:16](src/lib/site.ts#L16) מצביע על
       האפקס, בלי www ובלי סלאש בסוף. sitemap, robots, canonical, OG
       וארבעה ערכי `@id` ב-JSON-LD נגזרים כולם מהקבוע הזה.
-- [ ] 🔴 `[קים]` **לחבר את הדומיין ל-Netlify — החסם האמיתי עכשיו.**
-      קים העלה את הפרויקט ל-Netlify ב-16/12. רשומת ה-`A` של הדומיין
-      עדיין מצביעה על דף החניה של GoDaddy, אז הדומיין לא מגיע לאתר.
-      **ההכרעה הפתוחה: איפה יושב ה-DNS**, וזה גורר את `SITE_URL`:
-      התיעוד של Netlify אומר שעם DNS חיצוני כדאי ש-`www` יהיה הראשי,
-      כי אפקס מול ספק צד-שלישי *"can significantly impact website
-      performance"* — ו-GoDaddy לא תומכת ב-ALIAS/ANAME. כלומר
-      **להעביר nameservers ל-Netlify** = האפקס נשאר ראשי והקוד לא זז;
-      **להשאיר ב-GoDaddy** = `A @ → 75.2.60.5` + `CNAME www → <אתר>`,
-      ו-`SITE_URL` משתנה ל-`www.`. ההמלצה: להעביר nameservers.
-      הערות: המסלול החינמי של Netlify **מותר למסחרי** (הבלוג שלהם:
+- [x] ~~**לחבר את הדומיין ל-Netlify**~~ ✅ 16/12/2026. DNS נשאר
+      ב-GoDaddy: `A @ → 75.2.60.5` ו-`CNAME www → nicolebenmeleh.netlify.app`.
+      ב-Netlify האפקס הוא ה-primary ו-www מפנה אליו, כך ש-`SITE_URL`
+      לא זז. אומת חי: `https://` 200 · `www` 301 לאפקס · `http` 301
+      ל-https · תעודת Let's Encrypt לאפקס ול-www עד 16/03/2027.
+      **הערה על ההמלצה שלא ננקטה:** התיעוד של Netlify מעדיף `www`
+      כ-primary עם DNS חיצוני, כי אפקס מחייב רשומת `A` ל-IP קבוע
+      במקום ALIAS — ו-GoDaddy לא תומכת ב-ALIAS/ANAME. בחרנו אפקס כי
+      הוא כבר כתוב בקוד; אם יימדדו בעיות זמן תגובה, זו החשודה.
+      **רישוי:** המסלול החינמי של Netlify מותר למסחרי (הבלוג שלהם:
       *"you can deploy commercial projects"*; ההגבלה על לא-מסחרי
-      שייכת למסלול Open Source). **Vercel Hobby היה אסור** — סעיף 4
-      בתנאים שלהם מגביל ל-personal or non-commercial. אין בריפו
-      `netlify.toml`; Netlify מזהה Next.js לבד, אז זה כנראה מיותר.
-- [ ] 🔴 `[קלוד]` **להסיר `noindex`. תלוי בפריסה, לא בדומיין.** הדף מגיש
-      היום `<meta name="robots" content="noindex, nofollow">` וגם
-      `Disallow: /`. להפוך את זה לפני שהאתר באמת עונה בכתובת לא משנה
-      כלום — אף אחד לא יכול למשוך את הקבצים — אבל כן מוריד את השמירה
-      האחרונה מפני שהאתר יעלה לאוויר באמצע מעבר הקופי.
+      שייכת למסלול Open Source). Vercel Hobby היה אסור — סעיף 4
+      בתנאים שלהם מגביל ל-personal or non-commercial.
+- [x] ~~**`netlify.toml`**~~ ✅ 16/12/2026. מצמיד `NODE_VERSION = "24"`,
+      את פקודת הבילד, את תיקיית הפרסום ואת `@netlify/plugin-nextjs`.
+      בלעדיו ההגדרות חיות רק ב-UI של Netlify — בלתי נראות לריפו,
+      ונעלמות אם האתר יעבור לחשבון של ניקול.
+      **כותרות אבטחה אינן שם**, ונמדד למה: בלוק `[[headers]]` הגיע
+      ל-`/images/*.webp` אבל לא ל-`/`, `/robots.txt` או `/sitemap.xml`.
+      הקובץ חל על תיקיית הפרסום, ומה ש-Next מרנדרת עוקף אותו. הן
+      עברו ל-`next.config.ts`, ומשם מגיעות לכל המסלולים.
+- [x] ~~**להסיר `noindex`**~~ ✅ 16/12/2026. `robots.txt` מגיש
+      `Allow: /`, והדף מגיש `index, follow` יחד עם
+      `googlebot: max-image-preview:large` — זה מה שנותן לגוגל להציג
+      את צילומי הקליניקה בגודל מלא בתוצאות ולא כתמונה ממוזערת.
+      שני הערכים הם זוג: אם אי פעם מחזירים אחד, להחזיר את שניהם.
 - [x] ~~**אין `opengraph-image`**~~ ✅ `c932cd0`. הקובץ קיים עם
       `alt.txt`, ואומת 14/12 שהדף מגיש `og:image` 1200×630 יחד עם
       `og:locale=he_IL` ו-`twitter:card=summary_large_image`.
-- [ ] `[קים]` אימות ב-Search Console אחרי העלייה
+- [x] ~~**אימות ב-Search Console**~~ ✅ 16/12/2026. נכס מסוג **דומיין**
+      (לא קידומת כתובת), מאומת ברשומת TXT ב-GoDaddy — **אל תמחק
+      אותה**, גוגל בודקת שוב מדי פעם. הנכס רשום על החשבון של ניקול
+      (`nicolebenmeleh@gmail.com`) ולא של קים, כך שאין מה להעביר
+      כשהברטר נגמר. sitemap הוגש ועובד (`דפים שהתגלו: 1`), והדף
+      **כבר באינדקס** — פחות משעה מהפתיחה.
 - [ ] `[קלוד]` מילות מפתח — "דיקור תל אביב", "רפואה סינית לנשים", "שיאצו"
 
 ---
