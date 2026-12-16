@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "design:loop": "node scripts/design-loop/run.mjs"
+    "design:loop": "node scripts/design-loop/run.mjs",
+    "status": "node scripts/status/build.mjs"
   },
   "dependencies": {
     "gsap": "^3.14.0",

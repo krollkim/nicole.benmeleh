@@ -9,11 +9,20 @@
  * (final page copy, v1.2) and design/out/brand.json. Do not paraphrase.
  */
 
-// TODO(seo): production domain not decided yet. Replace with the final
-// domain (no trailing slash; pick www OR non-www and stay consistent) before
-// launch. sitemap.ts, robots.ts, schema.ts and the metadata block reported to
-// the orchestrator all derive from this one constant, so this is a one-line fix.
-export const SITE_URL = 'https://example.com' // TODO(seo): set final domain
+// Production domain. Bought at GoDaddy on 16/12/2026.
+//
+// APEX, NOT www — deliberate, and it has to stay that way. GoDaddy's default
+// zone already carries `CNAME www -> nicolebenmeleh.com.`, so www resolves to
+// the apex instead of competing with it. Serving the same page on both
+// hostnames without one canonical origin splits ranking signals across two
+// URLs; this constant is what makes the apex the single answer.
+//
+// No trailing slash: absoluteUrl() concatenates, so a slash here would emit
+// `https://nicolebenmeleh.com//sitemap.xml`.
+//
+// sitemap.ts, robots.ts, schema.ts (four @id values) and the metadata block
+// in layout.tsx all derive from this one constant.
+export const SITE_URL = 'https://nicolebenmeleh.com'
 
 export const SITE_NAME = 'ניקול בן מלך'
 export const SITE_SHORT_NAME = 'ניקול בן מלך'

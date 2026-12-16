@@ -60,11 +60,14 @@ export const metadata: Metadata = {
     title: 'ניקול בן מלך | רפואה סינית לנשים בתל אביב',
     description: 'רפואה סינית לנשים, בקליניקה בתל אביב. מתחילות באבחון, ומשם מטפלות בשורש.',
   },
-  // NOINDEX UNTIL LAUNCH — deliberate. The real domain and WhatsApp number are
-  // still placeholders (SITE_URL in src/lib/site.ts, WHATSAPP_PHONE in
-  // src/lib/whatsapp.ts). Nothing goes to production or Search Console until
-  // both are filled in. FLIP THIS TO index:true, follow:true AT LAUNCH,
-  // together with src/app/robots.ts.
+  // NOINDEX UNTIL LAUNCH — deliberate. FLIP THIS TO index:true, follow:true
+  // AT LAUNCH, together with src/app/robots.ts.
+  //
+  // WHAT IS STILL MISSING, as of 16/12/2026: only a host. SITE_URL is set
+  // ('https://nicolebenmeleh.com') and WHATSAPP_PHONE was never a placeholder
+  // despite what an earlier version of this comment claimed. The site has
+  // simply never been deployed — the domain's A record still points at
+  // GoDaddy's parking page. See the longer note in src/app/robots.ts.
   robots: {
     index: false,
     follow: false,
