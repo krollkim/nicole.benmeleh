@@ -4,6 +4,7 @@ import { useState } from 'react'
 import Image from 'next/image'
 import ScrollReveal from '@/components/ui/ScrollReveal'
 import { WhatsAppLeadButton } from '@/components/WhatsAppLeadButton'
+import type { Dictionary } from '@/dictionaries/types'
 
 /**
  * סקשן 2 - מה מביא נשים לקליניקה.
@@ -29,65 +30,47 @@ type Point = { top: string; left: string }
    מתחת לזה. */
 type Bubble = { top: string; side: 'left' | 'right' }
 
-interface SymptomCard {
-  n: string
-  title: string
-  body: string
+/**
+ * הגיאומטריה בלבד. הטקסט של שש הכרטיסיות עבר למילון
+ * (src/dictionaries/{he,en}.ts, symptoms.cards) - הוא קופי שמתורגם,
+ * ואלה קואורדינטות שלא.
+ *
+ * ⚠️ הסדר כאן חייב להתאים לסדר של symptoms.cards במילון: האיבר ה-i
+ * כאן הוא המיקום של הכרטיסייה ה-i שם. שש בדיוק, בשתי השפות.
+ *
+ * ⚠️ left/right כאן הם פיזיים בכוונה, ונשארים פיזיים גם באנגלית.
+ * הם ממקמים נקודות על בובת העץ שבתצלום, והתצלום לא מתהפך כשהדף
+ * עובר ל-LTR. תכונה לוגית (inset-inline-start) הייתה מזיזה את שש
+ * הנקודות לצד הלא נכון של הדמות בדף האנגלי.
+ */
+interface SymptomGeometry {
   point: Point
   bubble: Bubble
 }
 
 /* y מתוך BODY_POINTS של הפרויקט; זוגות שנפלו על אותה נקודה הוזזו הצידה
    כדי ששתי הנקודות יישארו לחיצות. */
-const cards: SymptomCard[] = [
-  {
-    n: '01',
-    title: 'פוריות והריון',
-    body: 'ניסיונות להיכנס להריון, ליווי לאורך ההריון, והגוף שצריך להיות מאוזן בשביל שניהם.',
-    point: { top: '45.5%', left: '50%' },
-    bubble: { top: '6%', side: 'right' },
-  },
-  {
-    n: '02',
-    title: 'וסת ואיזון הורמונלי',
-    body: 'מחזור כואב או לא סדיר, תסמינים שחוזרים כל חודש ומשבשים את החיים.',
-    point: { top: '43%', left: '40%' },
-    bubble: { top: '4%', side: 'right' },
-  },
-  {
-    n: '03',
-    title: 'כאב שיש מתחתיו עוד משהו',
-    body: 'כאבי גב, כתפיים, ברכיים - מקרים אורתופדיים שהשורש שלהם לא רק פיזי.',
-    point: { top: '39.5%', left: '61%' },
-    bubble: { top: '0%', side: 'left' },
-  },
-  {
-    n: '04',
-    title: 'מערכת עיכול',
-    body: 'נפיחות, כובד, אי־נוחות שנמשכת שנים ו"התרגלת אליה".',
-    point: { top: '37.6%', left: '50%' },
-    bubble: { top: '1%', side: 'left' },
-  },
-  {
-    n: '05',
-    title: 'צוואר וכתפיים',
-    body: 'תפיסות, מתח שלא משתחרר, ראש שמרגיש כבד בסוף היום.',
-    point: { top: '22.9%', left: '57%' },
-    bubble: { top: '30%', side: 'left' },
-  },
-  {
-    n: '06',
-    title: 'מיגרנות',
-    body: 'כאבי ראש חוזרים שמכתיבים לך את היום.',
-    point: { top: '15%', left: '50%' },
-    bubble: { top: '23%', side: 'right' },
-  },
+const GEOMETRY: SymptomGeometry[] = [
+  { point: { top: '45.5%', left: '50%' }, bubble: { top: '6%', side: 'right' } }, // 01 פוריות והריון
+  { point: { top: '43%', left: '40%' }, bubble: { top: '4%', side: 'right' } }, // 02 וסת ואיזון הורמונלי
+  { point: { top: '39.5%', left: '61%' }, bubble: { top: '0%', side: 'left' } }, // 03 כאב שיש מתחתיו עוד משהו
+  { point: { top: '37.6%', left: '50%' }, bubble: { top: '1%', side: 'left' } }, // 04 מערכת עיכול
+  { point: { top: '22.9%', left: '57%' }, bubble: { top: '30%', side: 'left' } }, // 05 צוואר וכתפיים
+  { point: { top: '15%', left: '50%' }, bubble: { top: '23%', side: 'right' } }, // 06 מיגרנות
 ]
 
 const ARCH = { borderRadius: '200px 200px 40px 40px' } as const
 
-export default function Symptoms() {
+export interface SymptomsProps {
+  d: Dictionary['symptoms']
+  common: Dictionary['common']
+  whatsappMessage: string
+}
+
+export default function Symptoms({ d, common, whatsappMessage }: SymptomsProps) {
   const [active, setActive] = useState(0)
+  // הטקסט מהמילון, המיקום מ-GEOMETRY, לפי אותו אינדקס.
+  const cards = d.cards.map((c, i) => ({ ...c, ...GEOMETRY[i] }))
   const card = cards[active]
 
   return (
@@ -119,11 +102,9 @@ export default function Symptoms() {
             {/* טקסט */}
             <div className="contents lg:flex lg:flex-col lg:gap-6">
               <h2 className="order-1 font-display text-h2 font-medium text-ink lg:order-none">
-                מה מביא נשים לקליניקה
+                {d.h2}
               </h2>
-              <p className="order-2 max-w-measure text-ink-soft lg:order-none">
-                רוב הנשים מגיעות עם דבר אחד, ומגלות שהוא מחובר לעוד שלושה.
-              </p>
+              <p className="order-2 max-w-measure text-ink-soft lg:order-none">{d.lead}</p>
 
               <div className="order-3 flex flex-wrap gap-2.5 lg:order-none">
                 {cards.map((c, i) => (
@@ -162,10 +143,7 @@ export default function Symptoms() {
                   הכפתור זהה לזה שבהירו, במלוא עוצמתו. "עד שלוש הופעות"
                   ירד מהבריף: כלל הדילול הוא על אלמנטים שמתחרים באותו
                   מסך, לא על חזרות לאורך גלילה. */}
-              <p className="order-5 max-w-measure text-ink-soft lg:order-none">
-                לא מצאת את עצמך ברשימה? חלק גדול מהנשים שמגיעות אליי הגיעו עם משהו שלא ידעו איך
-                לקרוא לו.
-              </p>
+              <p className="order-5 max-w-measure text-ink-soft lg:order-none">{d.closing}</p>
 
               {/* המרכוז יושב על ההורה ולא על הקומפוננטה: העטיפה שלה היא
                   inline-flex עם items-start, ו-className חיצוני היה מתנגש
@@ -182,6 +160,8 @@ export default function Symptoms() {
                   align="start"
                   funnel="symptoms"
                   showSubtext={false}
+                  copy={common}
+                  message={whatsappMessage}
                   buttonClassName="text-lead px-10 py-4"
                 />
               </div>
@@ -201,7 +181,7 @@ export default function Symptoms() {
               <div className="absolute inset-0 overflow-hidden shadow-arch" style={ARCH}>
                 <Image
                   src="/images/body-mannequin-848-g.webp"
-                  alt="בובת עץ מפרקית עומדת, שישה אזורי טיפול מסומנים עליה"
+                  alt={d.mannequinAlt}
                   fill
                   sizes="(max-width: 1023px) 100vw, 470px"
                   className="object-cover"

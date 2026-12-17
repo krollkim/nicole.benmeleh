@@ -3,7 +3,10 @@
 import { useState } from 'react'
 import WaveMark from '@/components/ui/WaveMark'
 import { WhatsAppLeadButton } from '@/components/WhatsAppLeadButton'
-import { WHATSAPP_PHONE, buildWhatsAppUrl, buildWhatsAppMessage } from '@/lib/whatsapp'
+import { WHATSAPP_PHONE, buildWhatsAppUrl } from '@/lib/whatsapp'
+import LocaleSwitch from '@/lib/i18n/LocaleSwitch'
+import type { Locale } from '@/lib/i18n/config'
+import type { Dictionary } from '@/dictionaries/types'
 
 /**
  * Fixed RTL navbar (landing mode: lives in page.tsx, PIC pattern).
@@ -29,16 +32,31 @@ export interface NavLink {
 interface NavbarProps {
   brand: string
   links: NavLink[]
+  /** השפה שהדף מוצג בה. מועבר ל-LocaleSwitch. */
+  locale: Locale
+  /** המחרוזות החוזרות: כיתוב ה-CTA, "תפריט", aria של הלוגו. */
+  common: Dictionary['common']
+  /** ההודעה המוכנה מראש, בשפת הדף. */
+  whatsappMessage: string
+  /** לאן הלוגו מוביל. '#hero' בעברית, '/en#hero' באנגלית. */
+  homeHref: string
 }
 
-export default function Navbar({ brand, links }: NavbarProps) {
+export default function Navbar({
+  brand,
+  links,
+  locale,
+  common,
+  whatsappMessage,
+  homeHref,
+}: NavbarProps) {
   const [open, setOpen] = useState(false)
   return (
     <header className="fixed top-0 inset-x-0 z-50 bg-ground">
       <div className="relative max-w-voice mx-auto h-16 px-4 md:px-8 flex items-center justify-between">
         {/* Brand - sits at the start (right) in RTL.
             הגל לפני השם, כלומר מימינו, כמו בלוגו המקורי. */}
-        <a href="#hero" className="flex select-none items-center gap-3" aria-label={brand}>
+        <a href={homeHref} className="flex select-none items-center gap-3" aria-label={common.homeAria}>
           <WaveMark className="h-5 w-7 flex-none" />
           <span className="font-display font-semibold text-ink">{brand}</span>
         </a>
@@ -64,25 +82,38 @@ export default function Navbar({ brand, links }: NavbarProps) {
         {/* A text link, not a fifth filled button. The primary style appears
             exactly once on the page - in the hero - which is the only way it
             keeps meaning anything. */}
-        <a
-          href={buildWhatsAppUrl(WHATSAPP_PHONE, buildWhatsAppMessage())}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="hidden text-ink underline underline-offset-4 transition-opacity hover:opacity-70 lg:block"
-        >
-          בואי נדבר
-        </a>
+        {/* ה-CTA ומחליף השפה יושבים יחד בקצה הסיום של הסרגל, בדיוק
+            כמו ב-smileysolution.com - שם EN/HE הוא האיבר האחרון
+            בניווט הדסקטופ, אחרי הקישורים וה-CTA. */}
+        <div className="hidden items-center gap-5 lg:flex">
+          <a
+            href={buildWhatsAppUrl(WHATSAPP_PHONE, whatsappMessage)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-ink underline underline-offset-4 transition-opacity hover:opacity-70"
+          >
+            {common.navTalk}
+          </a>
+          <LocaleSwitch locale={locale} />
+        </div>
 
-        {/* Mobile hamburger */}
-        <button
-          type="button"
-          className="lg:hidden -me-2 flex h-11 w-11 items-center justify-center text-h3 text-ink"
-          aria-label="תפריט"
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-        >
-          ☰
-        </button>
+        {/* Mobile: מחליף השפה *מחוץ* לתפריט ההמבורגר, לצידו.
+            מעבר שפה הוא לא פריט תוכן - אישה שנחתה על הדף בשפה הלא
+            נכונה צריכה לראות את הדרך החוצה בלי לפתוח תפריט קודם.
+            זה גם מה ש-smileysolution עושה בפועל: EN/HE מופיע גם
+            בסרגל וגם בתפריט הפתוח. */}
+        <div className="flex items-center gap-1 lg:hidden">
+          <LocaleSwitch locale={locale} />
+          <button
+            type="button"
+            className="-me-2 flex h-11 w-11 items-center justify-center text-h3 text-ink"
+            aria-label={common.menuAria}
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+          >
+            ☰
+          </button>
+        </div>
       </div>
 
       {/* Mobile menu */}
@@ -102,7 +133,12 @@ export default function Navbar({ brand, links }: NavbarProps) {
               tap (the button itself opens WhatsApp in a new tab, so the page
               stays behind it and shouldn't be left with the menu open). */}
           <div onClick={() => setOpen(false)}>
-            <WhatsAppLeadButton className="w-full" buttonClassName="w-full justify-center" />
+            <WhatsAppLeadButton
+              className="w-full"
+              buttonClassName="w-full justify-center"
+              copy={common}
+              message={whatsappMessage}
+            />
           </div>
         </nav>
       )}

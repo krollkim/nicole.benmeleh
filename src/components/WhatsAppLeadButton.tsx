@@ -5,10 +5,21 @@ import { WHATSAPP_PHONE, WHATSAPP_FUNNEL, buildWhatsAppUrl, buildWhatsAppMessage
 /**
  * Inline WhatsApp CTA used inside content sections (Hero, section 7, section 9).
  *
- * The label and sub-line are fixed, verbatim copy - they are intentionally
- * NOT exposed as children/props, so this component can't drift from the
- * approved copy ("בואי נדבר בוואטסאפ" / "לא קובעות כלום לפני שדיברנו.").
- * This page never has a "קבעי תור" (book now) button - only "let's talk."
+ * The label and sub-line default to the approved Hebrew copy
+ * ("בואי נדבר בוואטסאפ" / "לא קובעות כלום לפני שדיברנו.") and a caller that
+ * passes nothing gets exactly that. This page never has a "קבעי תור"
+ * (book now) button - only "let's talk."
+ *
+ * ── `copy` (17/12/2026) ──
+ * Until the English version existed, the strings were hardcoded here with a
+ * note saying they were deliberately NOT exposed, so the component could not
+ * drift from the approved copy. That reason still holds, and the prop does
+ * not weaken it: it is optional, and the Hebrew defaults below are still the
+ * approved copy. What it must not become is a per-section tone knob - every
+ * CTA on this site says the same sentence on purpose.
+ *
+ * Callers pass `copy={dict.common}`; the dictionary is the single place
+ * where either language's wording is edited.
  */
 export interface WhatsAppLeadButtonProps {
   /** International digits only, e.g. 972523055110. Defaults to WHATSAPP_PHONE. */
@@ -47,7 +58,23 @@ export interface WhatsAppLeadButtonProps {
   className?: string
   /** Classes for the <a> button itself, for per-section sizing/placement. */
   buttonClassName?: string
+  /**
+   * Translated wording. Omit for the Hebrew defaults.
+   * Shape matches `Dictionary['common']`, so callers pass `dict.common` whole.
+   */
+  copy?: {
+    whatsappCta: string
+    whatsappAria: string
+    whatsappSubtext: string
+  }
 }
+
+/** The approved Hebrew copy. Also the fallback when `copy` is omitted. */
+const HE_COPY = {
+  whatsappCta: 'בואי נדבר בוואטסאפ',
+  whatsappAria: 'בואי נדבר בוואטסאפ עם ניקול בן מלך',
+  whatsappSubtext: 'לא קובעות כלום לפני שדיברנו.',
+} as const
 
 const WhatsAppIcon = () => (
   <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
@@ -64,6 +91,7 @@ export function WhatsAppLeadButton({
   tone = 'default',
   className = '',
   buttonClassName = '',
+  copy = HE_COPY,
 }: WhatsAppLeadButtonProps) {
   const finalMessage = message ?? buildWhatsAppMessage(funnel)
 
@@ -75,15 +103,15 @@ export function WhatsAppLeadButton({
         href={buildWhatsAppUrl(phone, finalMessage)}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="בואי נדבר בוואטסאפ עם ניקול בן מלך"
+        aria-label={copy.whatsappAria}
         className={`inline-flex items-center gap-2 rounded-pill bg-lavender px-7 py-3.5 text-body font-medium text-ground transition-transform hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lavender focus-visible:ring-offset-2 ${buttonClassName}`}
       >
         <WhatsAppIcon />
-        <span>בואי נדבר בוואטסאפ</span>
+        <span>{copy.whatsappCta}</span>
       </a>
       {showSubtext && (
         <p className={tone === 'onBand' ? 'text-label text-ink' : 'text-label text-ink-soft'}>
-          לא קובעות כלום לפני שדיברנו.
+          {copy.whatsappSubtext}
         </p>
       )}
     </div>

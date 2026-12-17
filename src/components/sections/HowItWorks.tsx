@@ -2,6 +2,7 @@
 
 import ScrollReveal from '@/components/ui/ScrollReveal'
 import { WhatsAppLeadButton } from '@/components/WhatsAppLeadButton'
+import type { Dictionary } from '@/dictionaries/types'
 
 /**
  * Section 7 - "מה קורה כשאת כותבת לי" (docs/nicole-page-copy-v11.md).
@@ -30,25 +31,25 @@ import { WhatsAppLeadButton } from '@/components/WhatsAppLeadButton'
  * because the page promises a conversation before anything is booked. A
  * button labelled "קבעי תור" would contradict the section it sits under.
  */
-export default function HowItWorks() {
+export interface HowItWorksProps {
+  d: Dictionary['howItWorks']
+  common: Dictionary['common']
+  whatsappMessage: string
+}
+
+export default function HowItWorks({ d, common, whatsappMessage }: HowItWorksProps) {
   return (
     <section id="howitworks" className="w-full bg-honey">
       <div className="px-4 py-24 md:px-8 md:py-32">
         <div className="mx-auto w-full max-w-measure-wide text-center">
           <ScrollReveal className="flex flex-col items-center gap-8 text-center">
-            <h2 className="font-display text-h2 font-medium text-ink">
-              אין פה כפתור &quot;קבעי תור&quot;
-            </h2>
+            <h2 className="font-display text-h2 font-medium text-ink">{d.h2}</h2>
 
-            <p className="max-w-measure-wide text-body text-ink">
-              כשאת כותבת לי בוואטסאפ, אנחנו קודם כל מדברות. את מספרת לי מה קורה, אני שואלת,
-              לפעמים אנחנו עוברות לשיחת טלפון.
-            </p>
-
-            <p className="max-w-measure-wide text-body text-ink">
-              רק אחרי שהבנו אם אני האדם הנכון בשבילך, נקבע מפגש. אם אני חושבת שלא, אני אגיד לך
-              את זה.
-            </p>
+            {d.paragraphs.map((text) => (
+              <p key={text} className="max-w-measure-wide text-body text-ink">
+                {text}
+              </p>
+            ))}
 
             {/* היה כאן לינק, בנימוק ש"הסקשן שמתווכח נגד משפך הזמנות לא
                 צריך לצעוק הכי חזק". הנימוק היה שגוי: הסקשן מתווכח נגד
@@ -71,6 +72,8 @@ export default function HowItWorks() {
               <WhatsAppLeadButton
                 funnel="howitworks"
                 tone="onBand"
+                copy={common}
+                message={whatsappMessage}
                 buttonClassName="bg-lavender-press text-lead px-10 py-4"
               />
             </div>

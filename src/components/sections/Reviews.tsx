@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { WHATSAPP_PHONE, buildWhatsAppUrl } from '@/lib/whatsapp'
+import type { Dictionary } from '@/dictionaries/types'
 
 /**
  * סקשן 6 · "מה מספרות המטופלות" - מסך וואטסאפ.
@@ -34,66 +35,29 @@ import { WHATSAPP_PHONE, buildWhatsAppUrl } from '@/lib/whatsapp'
  * הטלפון הוא WHATSAPP_PHONE מהפרויקט, לא המספר הזמני שב-handoff.
  */
 
-type Review = { name: string; time: string; text: string }
+/**
+ * ארבע ההמלצות עברו למילון (src/dictionaries/{he,en}.ts, reviews.items),
+ * כולל שבירות השורה והאימוג'י - הן נשמרות שם מילה במילה כפי שנשלחו.
+ *
+ * ⚠️ הסדר: הקצרה ראשונה, כדי שהטלפון יישאר נמוך. נשמר בשני המילונים.
+ *
+ * ⚠️ אלה הודעות של נשים אמיתיות, שנשלחו לניקול אישית בוואטסאפ. הגרסה
+ * האנגלית היא תרגום שלנו, לא מה שהן כתבו - כלומר טענה בניסוח מחדש
+ * ולא ציטוט. זה הפריט הכי דחוף ברשימת האישורים של ניקול. ראה את
+ * ההערה בראש src/dictionaries/en.ts.
+ */
 
-// מילה במילה מ-reviews-data.js, כולל שבירות שורה ואימוג'י.
-// הסדר: הקצרה ראשונה, כדי שהטלפון יישאר נמוך.
-const REVIEWS: Review[] = [
-  {
-    name: 'שי',
-    time: '9:38',
-    text: `אחת המטפלות היותר מדהימות שיצא לי לפגוש, אנרגיות טובות, נעימה ומקצועית מאוד.
-הגעתי לסדרת טיפולים ואחרי כל טיפול מחדש יצאתי שלווה יותר.
-מגע מדהים, מלאת נתינה ועם המון תשוקה לעשייה שלה.`,
-  },
-  {
-    name: 'נופר',
-    time: '11:31',
-    text: `הכרתי את ניקול במקרה לפני שנה.
-היא ראתה שאני סובלת עם כאבים ברגל ופנתה אליי.
-לאחר שנה, חוויתי התקף של דלקת פרקים ובקושי הצלחתי ללכת.
-נזכרתי בניקול, שמיד פינתה זמן לקבל אותי.
-ניקול טיפלה בי ברגישות שיא ומקצועיות רבה, תוך הקשבה מקסימלית ותשומת לב לפרטים הקטנים.
-עברנו תהליך עמוק יחד, ולאחר שריפאה אותי מההתקף של דלקת הפרקים,
-עברנו לטפל בנושאים נוספים שעלו, שגם להם- היא מצאה פתרון.
-ממליצה על ניקול מכל ליבי, מוכשרת, מקצועית, קשובה. מדהימה!`,
-  },
-  {
-    name: 'נועה',
-    time: '11:42',
-    text: `הגעתי לניקול בעקבות סחרחורות בלתי פוסקות וטורדניות, אחרי שכבר ניסיתי כמעט הכול – נוירולוג, אף אוזן גרון, צילום ראש ועוד אינספור בדיקות.
-הגעתי אליה בייאוש מוחלט, אבל עם אמונה שאולי דווקא הדיקור הסיני יצליח לעזור לי במקום שבו שום דבר אחר לא הצליח.
+export interface ReviewsProps {
+  d: Dictionary['reviews']
+  /**
+   * ההודעה המוכנה לשורת ההקלדה. *לא* אותה הודעה כמו שאר הדף:
+   * מי שלוחצת כאן קראה את ההמלצות, וההודעה אומרת את זה
+   * (dict.whatsapp.reviewsMessage).
+   */
+  whatsappMessage: string
+}
 
-מהרגע הראשון ניקול קיבלה אותי באהבה, ברגישות ובמסירות. היא הקדישה לי זמן, שאלה עשרות שאלות, ניסתה להבין לעומק מה עובר עליי ומיד התחלנו בטיפול.
-
-והתוצאה הייתה פשוט מדהימה – כבר אחרי 2–3 טיפולים הסחרחורות נעלמו לחלוטין!
-
-אבל מבחינתי, זה אפילו לא נגמר שם. במסגרת שישה טיפולים בלבד שעברתי אצל ניקול, קרו עוד שני דברים משמעותיים ומרגשים במיוחד עבורי: נקלטתי להריון הראשון שלי, וגם בעיית עיכול שליוותה אותי במשך 13 שנים, ושאף תזונאי לא הצליח לפתור, השתפרה משמעותית!
-
-מעבר לתוצאות, כל טיפול אצל ניקול היה חוויה בפני עצמה – הרגשתי שאני בידיים מקצועיות, קשובות ואכפתיות באמת.
-
-אני ממליצה עליה מכל הלב. אם אתם מתלבטים אם לנסות – פשוט תגיעו ותתנו לזה הזדמנות. מבחינתי, זה היה שווה כל שקל ❤️`,
-  },
-  {
-    name: 'הדר',
-    time: '10:59',
-    text: `אני רוצה להמליץ מכל הלב על ניקול ❤️
-
-ניקול מלווה אותי כבר דרך ארוכה, עוד משלב האיזון ההורמונלי, ולאורך כל הדרך הרגשתי שאני מקבלת ממנה הרבה מעבר לטיפול בדיקור סיני. היא עזרה לי להכניס יותר מודעות לאורח חיים בריא, לתזונה, ובעיקר לימדה אותי להקשיב לגוף שלי ולהבין מה הוא צריך.
-
-במהלך ההריון היא המשיכה ללוות אותי ברגישות ובמקצועיות, ועזרה לי להתמודד עם התופעות השונות שחוויתי בדרך, תמיד בצורה נעימה, קשובה ומכילה.
-
-אבל הדבר שאני הכי מעריכה בניקול הוא שמעולם לא הרגשתי שצריך לעשות טיפול "רק כי קבענו". להפך - היא תמיד הקשיבה קודם כל לגוף שלי, ובחרנו לעשות טיפולים רק כשבאמת הרגשנו שיש בהם צורך. מבחינתי זה אומר המון על המקצועיות, הכנות והגישה שלה.
-
-לאורך כל הדרך הרגשתי אצלה קבלה, הכלה והמון אכפתיות. יש בה שילוב מיוחד של מקצועיות, רגישות והקשבה אמיתית, ואני פשוט שמחה שהיא הייתה ועודנה חלק מהדרך שלי.
-
-ממליצה עליה באהבה גדולה ומכל הלב`,
-  },
-]
-
-const CTA_MESSAGE = 'היי ניקול, קראתי את ההמלצות ורציתי לדבר'
-
-export default function Reviews() {
+export default function Reviews({ d, whatsappMessage }: ReviewsProps) {
   const feed = useRef<HTMLDivElement>(null)
   const [feedHeight, setFeedHeight] = useState<number | undefined>()
 
@@ -130,10 +94,10 @@ export default function Reviews() {
         {/* הקול - ראשון ברשת = ימין ב-RTL */}
         <div className="flex max-w-measure flex-1 shrink-0 basis-80 flex-col items-start gap-4">
           <span className="rounded-pill bg-honey/30 px-3 py-1 text-label font-medium text-ink">
-            המלצות
+            {d.badge}
           </span>
-          <h2 className="text-balance font-display text-h2 text-ink">מה מספרות המטופלות</h2>
-          <p className="text-body text-ink-soft">הודעות שקיבלה ניקול מהמטופלות שלה, כפי שנשלחו.</p>
+          <h2 className="text-balance font-display text-h2 text-ink">{d.h2}</h2>
+          <p className="text-body text-ink-soft">{d.lead}</p>
         </div>
 
         {/* הטלפון */}
@@ -141,11 +105,13 @@ export default function Reviews() {
           {/* פס עליון */}
           <div className="flex items-center gap-4 bg-honey px-4 py-3 text-ink">
             <div className="grid size-10 flex-none place-items-center rounded-full bg-ink font-semibold text-ground">
-              נ
+              {d.avatarInitial}
             </div>
             <div className="flex min-w-0 flex-1 flex-col">
-              <span className="text-body font-semibold">המלצות על ניקול</span>
-              <span className="text-label">{REVIEWS.length} הודעות</span>
+              <span className="text-body font-semibold">{d.phoneTitle}</span>
+              <span className="text-label">
+                {d.messagesCount.replace('{n}', String(d.items.length))}
+              </span>
             </div>
           </div>
 
@@ -163,11 +129,11 @@ export default function Reviews() {
             className="no-scrollbar flex-none overflow-y-auto overscroll-contain bg-ground"
           >
             <div className="flex flex-col gap-6 pb-6 pe-10 ps-4 pt-6">
-              {REVIEWS.map((r, i) => (
+              {d.items.map((r, i) => (
                 <div key={r.name + r.time} data-msg className="flex flex-col items-start gap-6">
                   {i === 0 && (
                     <span className="self-center rounded-pill bg-ground px-3 py-1 text-label font-medium text-ink-soft shadow-bubble">
-                      היום
+                      {d.today}
                     </span>
                   )}
                   <div className="relative flex max-w-full flex-col gap-1 rounded-bubble rounded-ss-none bg-honey/30 px-3 py-2 shadow-bubble">
@@ -205,10 +171,10 @@ export default function Reviews() {
               נמדוד נטישה כאן, זו החשודה הראשונה - והתיקון יהיה
               WhatsAppLeadButton מתחת לטלפון, לא במקום השורה הזאת. */}
           <a
-            href={buildWhatsAppUrl(WHATSAPP_PHONE, CTA_MESSAGE)}
+            href={buildWhatsAppUrl(WHATSAPP_PHONE, whatsappMessage)}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="שליחת הודעת וואטסאפ לניקול"
+            aria-label={d.sendAria}
             className="flex items-center gap-2 bg-ground p-3 text-ink transition-colors hover:bg-honey/15"
           >
             {/* border-ink/60 ולא border-honey. ב-handoff השדה היה לבן על
@@ -219,7 +185,7 @@ export default function Reviews() {
                 מהדבש), ink/40 נותן 2.43, והסף נחצה רק ב-ink/50 עם 3.19.
                 ink/60 נותן 4.29 - מרווח בלי להיקרא ככבד על קרם. */}
             <span className="flex min-h-11 flex-1 items-center rounded-pill border border-ink/60 px-4 text-body text-ink-soft">
-              כתבי לניקול…
+              {d.inputPlaceholder}
             </span>
             <span className="grid size-11 flex-none place-items-center rounded-full bg-lavender text-ground">
               <svg

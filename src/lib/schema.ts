@@ -1,10 +1,10 @@
 /**
- * JSON-LD structured-data builders (schema.org) for the ניקול בן מלך landing page.
+ * JSON-LD structured-data builders (schema.org) for the ניקול בן מלך site.
  *
  * One graph, cross-linked by `@id` (pattern from the seo-geo-audit skill):
  * ProfessionalService (the clinic) ↔ Person (ניקול) ↔ WebSite. Render
- * `siteGraph` once (root layout); render `faqPageJsonLd` on the page that
- * has the FAQ section.
+ * `siteGraph(...)` once (root layout); render `faqPageJsonLd(...)` on the
+ * page that has the FAQ section.
  *
  * HARD RULES for this project (see docs/nicole-page-copy-v11.md legal note):
  *  - No price anywhere: no `offers`, no `priceRange`, no price field of any
@@ -21,16 +21,36 @@
  *    paraphrase, shorten, or "helpfully" complete a sentence (see the FAQ
  *    "כמה זה עולה?" entry, which deliberately gives no number).
  *  - Only describe what is actually on the page.
+ *
+ * ── דו-לשוניות (17/12/2026) ──
+ *
+ * הבונים מקבלים שפה ומילון ומחזירים גרף לאותה שפה. שלושה כללים:
+ *
+ *  1. הקליניקה וניקול הן אותן ישויות אמיתיות בשתי השפות, ולכן ה-@id
+ *     שלהן זהה - CLINIC_ID ו-PERSON_ID נגזרים מ-SITE_URL בלי תחילית
+ *     שפה. גרף שמייצר clinic-he ו-clinic-en מספר למנועים שיש שתי
+ *     קליניקות באחד העם 89, וזה בדיוק מה שאסור. ה-name וה-description
+ *     כן מתורגמים - זה הנוהג לדפים מתורגמים, ומנוע קורא אותם בהקשר
+ *     של <html lang> של הדף שבו הם יושבים.
+ *
+ *  2. FAQPage כן מקבל @id לכל שפה. בניגוד לקליניקה זו ישות של *דף*
+ *     ולא של העולם: / ו-/en הם שני דפים עם תשע שאלות שונות בכל אחד,
+ *     ו-@id משותף היה מצהיר ששני טקסטים שונים הם אותו דבר.
+ *
+ *  3. inLanguage של WebSite הוא שתי השפות, כי זו ישות אחת והאתר באמת
+ *     דו-לשוני. של ProfessionalService ושל FAQPage הוא השפה של הדף,
+ *     כי הוא מתאר את הטקסט שבצומת עצמו.
+ *
+ * ⚠️ מה שלא נוסף: availableLanguage על הקליניקה. השדה הזה אומר שהשירות
+ * *ניתן* באנגלית, ואף אחד לא שאל את ניקול אם היא מטפלת באנגלית.
+ * inLanguage מתאר את שפת הרשומה; availableLanguage מתאר את שפת הטיפול,
+ * והשני הוא טענה על עסק אמיתי. ראה docs/i18n-followups.md.
  */
+import type { Locale } from '@/lib/i18n/config'
+import type { Dictionary } from '@/dictionaries/types'
 import {
   SITE_URL,
-  SITE_NAME,
-  SITE_DESCRIPTION,
   PERSON_NAME,
-  PERSON_JOB_TITLE,
-  CLINIC_NAME,
-  CLINIC_STREET_ADDRESS,
-  CLINIC_CITY,
   CLINIC_COUNTRY,
   CLINIC_PHONE,
   CLINIC_LAT,
@@ -38,10 +58,80 @@ import {
   INSTAGRAM_URL,
   absoluteUrl,
 } from '@/lib/site'
+import { localePath } from '@/lib/i18n/config'
 
 const CLINIC_ID = `${SITE_URL}/#clinic`
 const PERSON_ID = `${SITE_URL}/#person`
 const WEBSITE_ID = `${SITE_URL}/#website`
+
+/**
+ * מחרוזות שקיימות רק בנתונים המובנים ולא על המסך, ולכן אינן במילון.
+ *
+ * העברית כאן זהה מילה במילה למה שישב בקובץ לפני פיצול השפות, והיא
+ * verbatim מ-docs/nicole-page-copy-v11.md §5 / §9 כמו קודם.
+ *
+ * ⚠️ האנגלית היא טיוטת תעתיק שממתינה לאישור של ניקול, בדיוק כמו
+ * src/dictionaries/en.ts. במיוחד: שם המכללה ושם האיגוד המסמיך הם
+ * תעתיקים שלי ולא שמות רשמיים מאומתים.
+ */
+const SCHEMA_TEXT: Record<
+  Locale,
+  {
+    personName: string
+    jobTitle: string
+    streetAddress: string
+    city: string
+    services: string[]
+    knowsAbout: string[]
+    collegeName: string
+    credentialName: string
+  }
+> = {
+  he: {
+    personName: PERSON_NAME,
+    jobTitle: 'מטפלת ברפואה סינית',
+    // נקי, בלי הערת הכוונה שבפוטר: גוגל מצליב NAP מול ציטוטים אחרים,
+    // והערה בתוך שדה כתובת שוברת את ההצלבה.
+    streetAddress: 'אחד העם 89',
+    city: 'תל אביב',
+    // verbatim: "דיקור, שיאצו, טווינה, כוסות רוח ופורמולות צמחים".
+    // טווינה נוסף 16/12/2026 - הוא היה חסר מכל רשימה באתר.
+    services: ['דיקור', 'שיאצו', 'טווינה', 'כוסות רוח', 'פורמולות צמחים'],
+    knowsAbout: [
+      'דיקור',
+      'שיאצו',
+      'טווינה',
+      'כוסות רוח',
+      'פורמולות צמחים',
+      'אבחנות בטן',
+      'דיקור קרקפת בשיטת YNSA',
+    ],
+    // verbatim, §5: "למדתי ארבע שנים במכללת תמורות".
+    collegeName: 'מכללת תמורות',
+    // verbatim, §5: "אני מוסמכת מטעם האיגוד העולמי של רפואה סינית".
+    credentialName: 'מוסמכת מטעם האיגוד העולמי של רפואה סינית',
+  },
+  en: {
+    personName: 'Nicole Ben Melech',
+    // "practitioner", לא "licensed practitioner" ולא "doctor": רפואה
+    // סינית אינה מקצוע מוסדר בישראל.
+    jobTitle: 'Chinese medicine practitioner',
+    streetAddress: "Ahad Ha'am 89",
+    city: 'Tel Aviv',
+    services: ['Acupuncture', 'Shiatsu', 'Tuina', 'Cupping', 'Herbal formulas'],
+    knowsAbout: [
+      'Acupuncture',
+      'Shiatsu',
+      'Tuina',
+      'Cupping',
+      'Herbal formulas',
+      'Abdominal diagnosis',
+      'YNSA scalp acupuncture',
+    ],
+    collegeName: 'Temurot College',
+    credentialName: 'Certified by the World Federation of Chinese Medicine Societies',
+  },
+}
 
 // ── The clinic ───────────────────────────────────────────────────────────
 //
@@ -80,198 +170,171 @@ const WEBSITE_ID = `${SITE_URL}/#website`
 // `aggregateRating`/`review`: deliberately absent. Google dropped support for
 //   self-serving review markup about your own business, so the four real
 //   testimonials stay page content only.
-export const professionalServiceJsonLd = {
-  '@type': 'ProfessionalService',
-  '@id': CLINIC_ID,
-  name: CLINIC_NAME,
-  description: SITE_DESCRIPTION,
-  url: SITE_URL,
-  inLanguage: 'he',
-  telephone: CLINIC_PHONE,
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: CLINIC_STREET_ADDRESS,
-    addressLocality: CLINIC_CITY,
-    addressCountry: CLINIC_COUNTRY,
-  },
-  // Added 14/12/2026. Decoded from the Plus Code Kim read off Google Maps -
-  // the derivation and the verification live on the constants in site.ts.
-  geo: {
-    '@type': 'GeoCoordinates',
-    latitude: CLINIC_LAT,
-    longitude: CLINIC_LNG,
-  },
-  // Added 16/12/2026. Sunday–Thursday only - see the Friday note at the top
-  // of this file.
-  //
-  // READ THIS AS AN ENVELOPE, NOT A ROSTER. ניקול said "on days she works
-  // from the morning it is from 8", which is an earliest start, not a
-  // promise that every one of these days opens at 8. 08:00–20:00 is the
-  // outer window in which she may be reachable; the actual appointment is
-  // always settled over WhatsApp, which is what the whole page is built
-  // around. Narrowing this would cost her enquiries; widening it would
-  // make a claim she did not make.
-  openingHoursSpecification: [
-    {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'],
-      opens: '08:00',
-      closes: '20:00',
+export function professionalServiceJsonLd(locale: Locale, dict: Dictionary) {
+  const t = SCHEMA_TEXT[locale]
+  return {
+    '@type': 'ProfessionalService',
+    '@id': CLINIC_ID,
+    name: dict.footer.clinicName,
+    description: dict.meta.description,
+    url: SITE_URL,
+    inLanguage: locale,
+    telephone: CLINIC_PHONE,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: t.streetAddress,
+      addressLocality: t.city,
+      addressCountry: CLINIC_COUNTRY,
     },
-  ],
-  areaServed: {
-    '@type': 'City',
-    name: CLINIC_CITY,
-  },
-  // Added 14/12/2026 (GEO audit). schema.org recommends `image` on a local
-  // business and we had none. Three real photographs of the clinic, not the
-  // share card: the room twice and ניקול inside it. Absolute URLs, so they
-  // follow SITE_URL when the domain lands.
-  image: [
-    absoluteUrl('/images/room-empty-1200-gc.webp'),
-    absoluteUrl('/images/I-room-1920-g.webp'),
-    absoluteUrl('/images/about-profile-image.jpeg'),
-  ],
-  // Added 14/12/2026 (GEO audit). Without this an assistant could say where
-  // she is and who she is, but not what she actually does. The five names are
-  // verbatim from the copy ("דיקור, שיאצו, טווינה, כוסות רוח ופורמולות צמחים").
-  // טווינה was added 16/12/2026 - it was missing from every list on the site,
-  // and from this one. Added to the copy doc and brand.json in the same pass,
-  // so "verbatim from the copy" stays true.
-  // No per-service description: the page gives none, and inventing one would
-  // be a claim about a real practice.
-  makesOffer: [
-    { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'דיקור', serviceType: 'רפואה סינית' } },
-    { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'שיאצו', serviceType: 'רפואה סינית' } },
-    { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'טווינה', serviceType: 'רפואה סינית' } },
-    { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'כוסות רוח', serviceType: 'רפואה סינית' } },
-    { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'פורמולות צמחים', serviceType: 'רפואה סינית' } },
-  ],
-  founder: { '@id': PERSON_ID },
-  employee: { '@id': PERSON_ID },
-  sameAs: [INSTAGRAM_URL],
+    // Added 14/12/2026. Decoded from the Plus Code Kim read off Google Maps -
+    // the derivation and the verification live on the constants in site.ts.
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: CLINIC_LAT,
+      longitude: CLINIC_LNG,
+    },
+    // Added 16/12/2026. Sunday–Thursday only - see the Friday note above.
+    //
+    // READ THIS AS AN ENVELOPE, NOT A ROSTER. ניקול said "on days she works
+    // from the morning it is from 8", which is an earliest start, not a
+    // promise that every one of these days opens at 8. 08:00–20:00 is the
+    // outer window in which she may be reachable; the actual appointment is
+    // always settled over WhatsApp, which is what the whole page is built
+    // around. Narrowing this would cost her enquiries; widening it would
+    // make a claim she did not make.
+    openingHoursSpecification: [
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'],
+        opens: '08:00',
+        closes: '20:00',
+      },
+    ],
+    areaServed: {
+      '@type': 'City',
+      name: t.city,
+    },
+    // Added 14/12/2026 (GEO audit). schema.org recommends `image` on a local
+    // business and we had none. Three real photographs of the clinic, not the
+    // share card: the room twice and ניקול inside it. Absolute URLs, so they
+    // follow SITE_URL when the domain lands.
+    image: [
+      absoluteUrl('/images/room-empty-1200-gc.webp'),
+      absoluteUrl('/images/I-room-1920-g.webp'),
+      absoluteUrl('/images/about-profile-image.jpeg'),
+    ],
+    // Added 14/12/2026 (GEO audit). Without this an assistant could say where
+    // she is and who she is, but not what she actually does. The five names
+    // are the modalities named in the copy.
+    // No per-service description: the page gives none, and inventing one would
+    // be a claim about a real practice.
+    makesOffer: t.services.map((name) => ({
+      '@type': 'Offer',
+      itemOffered: {
+        '@type': 'Service',
+        name,
+        serviceType: locale === 'he' ? 'רפואה סינית' : 'Chinese medicine',
+      },
+    })),
+    founder: { '@id': PERSON_ID },
+    employee: { '@id': PERSON_ID },
+    sameAs: [INSTAGRAM_URL],
+  }
 }
 
 // ── Person (ניקול) ──────────────────────────────────────────────────────
 //
 // `knowsAbout` mirrors - not invents - the credentials written as real body
-// text in docs/nicole-page-copy-v11.md §5. Every entry below is a verbatim
+// text in docs/nicole-page-copy-v11.md §5. Every Hebrew entry is a verbatim
 // substring of that section.
-export const personJsonLd = {
-  '@type': 'Person',
-  '@id': PERSON_ID,
-  name: PERSON_NAME,
-  jobTitle: PERSON_JOB_TITLE,
-  // Verbatim, §5 first line.
-  description:
-    'אני מטפלת ברפואה סינית - דיקור, שיאצו, טווינה, כוסות רוח ופורמולות צמחים.',
-  worksFor: { '@id': CLINIC_ID },
-  url: SITE_URL,
-  sameAs: [INSTAGRAM_URL],
-  knowsAbout: [
-    'דיקור',
-    'שיאצו',
-    'טווינה',
-    'כוסות רוח',
-    'פורמולות צמחים',
-    'אבחנות בטן',
-    'דיקור קרקפת בשיטת YNSA',
-  ],
-  alumniOf: {
-    '@type': 'EducationalOrganization',
-    // Verbatim, §5: "למדתי ארבע שנים במכללת תמורות".
-    name: 'מכללת תמורות',
-  },
-  hasCredential: {
-    '@type': 'EducationalOccupationalCredential',
-    credentialCategory: 'certification',
-    // Verbatim, §5: "אני מוסמכת מטעם האיגוד העולמי של רפואה סינית".
-    name: 'מוסמכת מטעם האיגוד העולמי של רפואה סינית',
-  },
+//
+// `description` is the first paragraph of the About section, taken from the
+// dictionary rather than retyped - so it cannot drift from what the page
+// actually says. (It used to be a hand-copy of §5 with an em dash where the
+// page has a colon; the dictionary value is the page's own wording.)
+export function personJsonLd(locale: Locale, dict: Dictionary) {
+  const t = SCHEMA_TEXT[locale]
+  return {
+    '@type': 'Person',
+    '@id': PERSON_ID,
+    name: t.personName,
+    jobTitle: t.jobTitle,
+    description: dict.about.paragraphs[0],
+    worksFor: { '@id': CLINIC_ID },
+    url: SITE_URL,
+    sameAs: [INSTAGRAM_URL],
+    knowsAbout: t.knowsAbout,
+    alumniOf: {
+      '@type': 'EducationalOrganization',
+      name: t.collegeName,
+    },
+    hasCredential: {
+      '@type': 'EducationalOccupationalCredential',
+      credentialCategory: 'certification',
+      name: t.credentialName,
+    },
+  }
 }
 
 // ── WebSite ─────────────────────────────────────────────────────────────
-export const websiteJsonLd = {
-  '@type': 'WebSite',
-  '@id': WEBSITE_ID,
-  url: SITE_URL,
-  name: SITE_NAME,
-  description: SITE_DESCRIPTION,
-  inLanguage: 'he',
-  publisher: { '@id': CLINIC_ID },
+//
+// One entity, one @id, both languages. `inLanguage` lists both rather than
+// flipping per page: the same @id cannot honestly claim to be Hebrew on one
+// URL and English on another, and the site genuinely is both.
+// (no `locale` parameter: nothing in this node varies by language, which is
+// the whole point of rule 3 in the header.)
+export function websiteJsonLd(dict: Dictionary) {
+  return {
+    '@type': 'WebSite',
+    '@id': WEBSITE_ID,
+    url: SITE_URL,
+    name: dict.meta.siteName,
+    description: dict.meta.description,
+    inLanguage: ['he', 'en'],
+    publisher: { '@id': CLINIC_ID },
+  }
 }
 
-/** Global graph - render once, in the root layout, via <JsonLd data={siteGraph} />. */
-export const siteGraph = {
-  '@context': 'https://schema.org',
-  '@graph': [professionalServiceJsonLd, personJsonLd, websiteJsonLd],
+/** Global graph - render once, in the root layout, via <JsonLd data={siteGraph(locale, dict)} />. */
+export function siteGraph(locale: Locale, dict: Dictionary) {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      professionalServiceJsonLd(locale, dict),
+      personJsonLd(locale, dict),
+      websiteJsonLd(dict),
+    ],
+  }
 }
 
 // ── FAQPage ─────────────────────────────────────────────────────────────
 //
-// All eight Q&As, verbatim. Seven come from docs/nicole-page-copy-v11.md §8
-// and the eighth ("יש מצבים שאת לא האדם הנכון?") from a WhatsApp exchange on
-// 01/12/2026 - it is NOT in the copy doc, so do not "restore" it away (identical
-// text also appears in design/out/brand.json sections.faq.items). This array
-// is intentionally private to schema.ts: if a later wave introduces a shared
-// FAQ content module for the visible section, keep both in sync by copying
-// text verbatim rather than re-deriving it, since this copy is legally
-// reviewed (see the "כמה זה עולה?" answer, which deliberately gives no price).
-const faqs: { q: string; a: string }[] = [
-  {
-    q: 'זה כואב?',
-    a: 'שיאצו לא כואב, הוא נעים ומרפה. בדיקור מרגישים דקירה קלה ברגע ההחדרה, וכשהמחטים בפנים זה לא כואב. רוב הנשים נרגעות ונרדמות.',
-  },
-  {
-    q: 'צריך להתפשט?',
-    a: 'לא. הטיפול נעשה עם בגדים.',
-  },
-  {
-    q: 'כמה זמן זה לוקח?',
-    a: 'המפגש הוא בערך 45 דקות. המפגש הראשון קצת ארוך יותר כי הוא כולל אבחון ושיחה.',
-  },
-  {
-    q: 'כמה טיפולים אני צריכה?',
-    a: 'תלוי בך ובמה שהגוף מראה באבחון. אני לא נוקבת במספר לפני שראיתי אותך. בדרך כלל עובדות בסדרה, בערך פעם בשבוע, ומתאימות את הקצב לתגובה.',
-  },
-  {
-    q: 'כמה זה עולה?',
-    // Deliberately no number - do not "helpfully" add a price.
-    a: 'זה תלוי בסוג הטיפול ובסדרה שנבנה יחד. כתבי לי ונדבר על זה בפתיחות.',
-  },
-  {
-    q: 'את מטפלת רק בנשים?',
-    a: 'רוב מי שמגיע אליי הן נשים, ובעיקר בנושאים של פוריות, הריון ואיזון הורמונלי. אני מטפלת גם בגברים.',
-  },
-  {
-    q: 'זה במקום רופא?',
-    a: 'לא. רפואה סינית היא טיפול משלים. היא לא מחליפה בדיקות, אבחנות או טיפול רפואי, ואני תמיד אשמח שנעבוד לצד הגורמים המטפלים שלך.',
-  },
-  {
-    // Added 16/12/2026, mirroring Faq.tsx. Source is a WhatsApp line from
-    // ניקול: "המענה שלה זה בין שעה לשלוש". The caveat and the closing
-    // promise are ours, not hers - the note on the same entry in Faq.tsx
-    // says so and flags them for her to confirm.
-    q: 'כמה זמן לוקח לך לחזור אליי?',
-    a: 'בדרך כלל בין שעה לשלוש. אם כתבת בשעה שאני בטיפול, זה ייקח קצת יותר - אבל אני חוזרת לכל פנייה.',
-  },
-  {
-    // Added 01/12/2026, mirroring Faq.tsx. Source is NOT the copy doc like
-    // the others, but a WhatsApp exchange in which ניקול approved the
-    // wording. The longer note lives on the same entry in Faq.tsx.
-    q: 'יש מצבים שאת לא האדם הנכון?',
-    a: 'יש. זה תלוי במה שעולה באבחון - אם מה שאת צריכה דורש מומחיות אחרת, או טיפול שאני לא נותנת, אני אומרת את זה ומפנה אותך הלאה. זה נדיר, ואני יודעת את זה רק מתוך השיחה והאבחון. אבל אם זה המצב, תשמעי את זה ממני.',
-  },
-]
-
-export const faqPageJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  '@id': `${SITE_URL}/#faq`,
-  inLanguage: 'he',
-  mainEntity: faqs.map(({ q, a }) => ({
-    '@type': 'Question',
-    name: q,
-    acceptedAnswer: { '@type': 'Answer', text: a },
-  })),
+// THE NINE Q&As NOW COME FROM THE DICTIONARY, and that is a fix, not a
+// refactor for its own sake. Until 17/12/2026 they were hand-copied into
+// BOTH this file and src/components/sections/Faq.tsx, and both files carried
+// a warning telling the next person to remember to change the other one.
+// Now `src/dictionaries/{he,en}.ts` holds them once and both readers import
+// it, so the visible accordion and the structured data cannot drift apart.
+//
+// The editorial decisions that used to live on individual entries here moved
+// to the dictionary, next to the text they are about. The ones that matter:
+//   · "כמה זה עולה?" deliberately gives NO price (see Faq.tsx header).
+//   · "כמה זמן לוקח לך לחזור אליי?" - ניקול said only "בין שעה לשלוש";
+//     the caveat and the closing promise are our wording and still want her
+//     explicit sign-off.
+//   · "יש מצבים שאת לא האדם הנכון?" came from a WhatsApp exchange she
+//     approved, NOT from docs/nicole-page-copy-v11.md. Do not "restore" it away.
+export function faqPageJsonLd(locale: Locale, dict: Dictionary) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    // Per-locale, unlike the clinic/person ids - see rule 2 in the header.
+    '@id': `${absoluteUrl(localePath(locale, '/'))}#faq`,
+    inLanguage: locale,
+    mainEntity: dict.faq.items.map(({ q, a }) => ({
+      '@type': 'Question',
+      name: q,
+      acceptedAnswer: { '@type': 'Answer', text: a },
+    })),
+  }
 }

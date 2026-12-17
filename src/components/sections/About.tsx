@@ -6,8 +6,15 @@ import AnimatedCounter from '@/components/ui/AnimatedCounter'
 import DriftReveal from '@/components/ui/DriftReveal'
 import ClipReveal from '@/components/ui/ClipReveal'
 import { WhatsAppLeadButton } from '@/components/WhatsAppLeadButton'
+import type { Dictionary } from '@/dictionaries/types'
 
-export default function About() {
+export interface AboutProps {
+  d: Dictionary['about']
+  common: Dictionary['common']
+  whatsappMessage: string
+}
+
+export default function About({ d, common, whatsappMessage }: AboutProps) {
   // overflow-hidden: the portrait is full-bleed now and DriftReveal
   // translates it 32px on entry, which would otherwise widen the page by
   // exactly that much on mobile. The shift is intentional; the container clips it.
@@ -68,7 +75,7 @@ export default function About() {
                     לניקול מקור גדול יותר, שווה להחליף. */}
                 <Image
                   src="/images/about-profile-image.jpeg"
-                  alt="ניקול בן מלך יושבת ליד חלון באור יום רך, צמחים בעציצים מאחוריה, מחייכת אל המצלמה"
+                  alt={d.portraitAlt}
                   fill
                   sizes="(max-width: 767px) 100vw, 50vw"
                   className="object-cover object-[center_50%]"
@@ -87,7 +94,7 @@ export default function About() {
             <div className="flex flex-col justify-center px-4 py-16 md:px-10 md:py-16 lg:px-16">
               <div className="w-full md:mx-auto md:max-w-measure-wide">
                 <h2 className="text-start font-display text-h2 font-medium text-ink">
-                  נעים להכיר, אני ניקול בן מלך
+                  {d.h2}
                 </h2>
 
                 {/* בלי תיחום משלו. היה כאן max-w-measure, ומדדנו שלושה
@@ -95,17 +102,9 @@ export default function About() {
                     אמון 480 - כך שהפסקאות נתקעו פנימה ב-93px עם קצה שמאלי
                     מרופט שצף בתוך עמודה רחבה יותר. התיחום עבר החוצה. */}
                 <div className="mt-6 flex flex-col gap-4 text-body text-ink">
-                  <p>אני מטפלת ברפואה סינית: דיקור, שיאצו, טווינה, כוסות רוח ופורמולות צמחים.</p>
-                  <p>
-                    למדתי ארבע שנים במכללת תמורות, התמחיתי בבית החולים בני ציון בחיפה, והיום אני
-                    מרצה במכללה ומלווה כיתות שיאצו משנה א׳ עד ג׳. המשכתי לקורסים מתקדמים באבחנות
-                    בטן ובדיקור קרקפת בשיטת YNSA, ואני מוסמכת מטעם האיגוד העולמי של רפואה סינית.
-                  </p>
-                  <p>
-                    מעבר לתעודות, עברתי בעצמי את הדברים שנשים מגיעות אליי איתם. אני יודעת איך זה
-                    מרגיש לשבת מול מישהי ולא לדעת אם היא מבינה אותך. בגלל זה אני מתחילה תמיד
-                    מלהקשיב.
-                  </p>
+                  {d.paragraphs.map((text) => (
+                    <p key={text}>{text}</p>
+                  ))}
                 </div>
 
                 {/* שתיים ואחת למטה. שורה של שלושה לא נכנסת - "מרצה במכללת
@@ -116,7 +115,7 @@ export default function About() {
                 <div className="mt-8 grid grid-cols-2 border-t border-ink/15">
                   <div className="flex items-baseline gap-2 border-b border-ink/15 py-3 pe-4">
                     <AnimatedCounter to={4} className="font-display text-h3 font-medium text-lavender" />
-                    <span className="text-label text-ink-soft">שנות לימוד</span>
+                    <span className="text-label text-ink-soft">{d.stats.yearsLabel}</span>
                   </div>
                   <div className="flex items-baseline gap-2 border-b border-ink/15 py-3">
                     <AnimatedCounter
@@ -124,11 +123,11 @@ export default function About() {
                       suffix="+"
                       className="font-display text-h3 font-medium text-lavender"
                     />
-                    <span className="text-label text-ink-soft">מטופלים</span>
+                    <span className="text-label text-ink-soft">{d.stats.patientsLabel}</span>
                   </div>
                   <div className="col-span-2 flex items-baseline py-3">
                     <span className="font-display text-h3 font-medium text-lavender">
-                      מרצה במכללת תמורות
+                      {d.stats.lecturer}
                     </span>
                   </div>
                 </div>
@@ -141,6 +140,8 @@ export default function About() {
                     align="start"
                     funnel="about"
                     showSubtext={false}
+                    copy={common}
+                    message={whatsappMessage}
                     buttonClassName="text-lead px-10 py-4"
                   />
                 </div>

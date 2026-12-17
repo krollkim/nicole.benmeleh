@@ -3,6 +3,7 @@
 import Image from 'next/image'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { WhatsAppLeadButton } from '@/components/WhatsAppLeadButton'
+import type { Dictionary } from '@/dictionaries/types'
 
 /**
  * סקשן 4 · "בלי הפתעות: ככה נראית שעה אצלי" - אופציה 4c, מדרגות.
@@ -30,44 +31,55 @@ import { WhatsAppLeadButton } from '@/components/WhatsAppLeadButton'
  * לעצור את הדף ובלי גובה נוסף.
  */
 
-type Step = { title: string; body: React.ReactNode; img: string; alt: string }
+/**
+ * שמות הקבצים בלבד. הכותרות, הגוף וה-alt של ארבעת השלבים עברו למילון
+ * (src/dictionaries/{he,en}.ts, session.steps).
+ *
+ * ⚠️ הסדר כאן חייב להתאים לסדר של session.steps במילון.
+ *
+ * ⚠️ room-empty משמשת גם בהירו ובסקשן 9. הפרה מודעת וזמנית של "אף
+ * תצלום לא ממלא שני תפקידים", עד שיגיעו צילומי הקליניקה הנוספים.
+ */
+const STEP_IMAGES = [
+  '/images/room-empty-1200-gc.webp',
+  '/images/hero-window-1200-g.webp',
+  '/images/I-room-1920-g.webp',
+  '/images/E-hands-foot-1920-g.webp',
+] as const
 
-// ⚠️ room-empty משמשת גם בהירו ובסקשן 9. הפרה מודעת וזמנית של "אף
-// תצלום לא ממלא שני תפקידים", עד שיגיעו צילומי הקליניקה הנוספים.
-const STEPS: Step[] = [
-  {
-    title: 'מגיעה לקליניקה',
-    body: (
-      <>
-        חדר מואר ונעים ברחוב אחד העם. שוכבות על מיטת טיפולים,{' '}
-        <strong className="font-semibold">עם בגדים</strong>. לא צריך להביא כלום.
-      </>
-    ),
-    img: '/images/room-empty-1200-gc.webp',
-    alt: 'חדר הטיפולים: מיטת טיפולים לבנה מול חלון גדול עם וילונות',
-  },
-  {
-    title: 'מדברות',
-    body: 'לפני שאני נוגעת, אני שומעת. מה כואב, מה משתנה, מה מטריד. גם אם זה נשמע לא קשור.',
-    img: '/images/hero-window-1200-g.webp',
-    alt: 'ניקול בן מלך ליד החלון בחדר הטיפולים, עץ גדול מעבר לזכוכית',
-  },
-  {
-    title: 'הטיפול',
-    body: 'כ־45 דקות. שיאצו הוא לחץ ותנועה, מרגיש נעים, מרפה, ומניע דם בגוף. דיקור הוא דקירה קלה, וכשהמחטים בפנים לא כואב, להפך. רוב הנשים נרדמות.',
-    img: '/images/I-room-1920-g.webp',
-    alt: 'ניקול מטפלת במטופלת השוכבת בבגדים על מיטת הטיפולים',
-  },
-  {
-    title: 'אחרי',
-    body: 'יוצאות רגועות, לפעמים קצת מרחפות. למחרת בדרך כלל מרגישים הקלה. לפעמים דווקא עולה כאב ליום־יומיים, כי הגוף עבר שינוי, ואז הוא מתייצב.',
-    img: '/images/E-hands-foot-1920-g.webp',
-    alt: 'ידיה של ניקול על כף רגל של מטופלת',
-  },
-]
+/**
+ * גוף השלב, עם הדגשה אחת אופציונלית.
+ *
+ * המילון מחזיק מחרוזת אחת עם `{strong}` כמציין מיקום, ולא JSX. הסיבה
+ * היא גם שהמילון עובר כ-props מ-Server ל-Client Component (JSX שרירותי
+ * שם הוא בעיית סריאליזציה), וגם שמחרוזת אחת למפתח היא מה שמאפשר לערוך
+ * את הקופי בלי לגעת בקומפוננטה.
+ *
+ * הדגשה אחת מספיקה: "עם בגדים" בשלב 1 היא היחידה בדף, והיא שם כי זו
+ * התשובה לשאלה הכי נפוצה ב-FAQ - היא צריכה להיקרא בלי לקרוא את המשפט.
+ */
+function StepBody({ body, strong }: { body: string; strong?: string }) {
+  if (!strong) return <>{body}</>
+  const [before, after = ''] = body.split('{strong}')
+  return (
+    <>
+      {before}
+      <strong className="font-semibold">{strong}</strong>
+      {after}
+    </>
+  )
+}
 
-export default function Session() {
+export interface SessionProps {
+  d: Dictionary['session']
+  common: Dictionary['common']
+  whatsappMessage: string
+}
+
+export default function Session({ d, common, whatsappMessage }: SessionProps) {
   const ref = useRef<HTMLElement>(null)
+  // הטקסט מהמילון, התצלום מ-STEP_IMAGES, לפי אותו אינדקס.
+  const steps = d.steps.map((s, i) => ({ ...s, img: STEP_IMAGES[i] }))
   // null = בלי חשיפה (SSR, בלי JS, reduced-motion). התמונות גלויות כברירת
   // מחדל, כלומר האנימציה יכולה להיכשל רק לכיוון הבטוח.
   const [reveal, setReveal] = useState<null | 'hidden' | 'shown'>(null)
@@ -124,7 +136,7 @@ export default function Session() {
       className="section-voice bg-ground"
     >
       <h2 id="session-title" className="mb-6 px-shell font-display text-h2 text-ink">
-        בלי הפתעות: ככה נראית שעה אצלי
+        {d.h2}
       </h2>
 
       {/* הפסקה הזאת ישבה אחרי ארבעת השלבים עד 28/11/2026, ושם היא
@@ -142,8 +154,7 @@ export default function Session() {
           ירדו lg:text-center ו-lg:mx-auto: בתחתית היא הייתה בלוק
           ממורכז, וכאן היא חייבת להתיישר עם ה-h2 שמעליה. */}
       <p className="mb-10 px-shell text-body text-ink lg:mb-16 lg:max-w-measure-wide lg:text-lead">
-        רוב הנשים שמגיעות אליי לא חוששות מהטיפול. הן חוששות ממה שקורה להן בגוף. התפקיד שלי הוא קודם
-        כל לייצר מקום בטוח. בלי זה אין טיפול.
+        {d.lead}
       </p>
 
       {/* פס ההתקדמות. דסקטופ בלבד - במובייל הקו המחבר בין הכרטיסים
@@ -159,7 +170,7 @@ export default function Session() {
       </div>
 
       <ol className="flex flex-col px-shell lg:grid lg:grid-cols-4 lg:gap-4 lg:px-0">
-        {STEPS.map((s, i) => (
+        {steps.map((s, i) => (
           /* lg:step-drop ולא step-drop - במובייל זו ערמה אנכית, וירידה
              מדורגת רק הייתה דוחפת כל כרטיס עוד 24px למטה בלי משמעות. */
           <li
@@ -197,12 +208,14 @@ export default function Session() {
                 </span>
                 <h3 className="font-display text-h3 text-ink">{s.title}</h3>
               </div>
-              <p className="text-body text-ink-soft">{s.body}</p>
+              <p className="text-body text-ink-soft">
+                <StepBody body={s.body} strong={s.strong} />
+              </p>
             </div>
 
             {/* הקו המחבר, מובייל בלבד. הוא מה שהופך ארבעה כרטיסים
                 לתהליך אחד במקום לארבעה אובייקטים שעומדים זה מעל זה. */}
-            {i < STEPS.length - 1 && (
+            {i < steps.length - 1 && (
               <span aria-hidden="true" className="mx-auto my-6 h-10 w-px bg-ink/20 lg:hidden" />
             )}
           </li>
@@ -228,6 +241,8 @@ export default function Session() {
         <WhatsAppLeadButton
           funnel="session"
           showSubtext={false}
+          copy={common}
+          message={whatsappMessage}
           buttonClassName="text-lead px-10 py-4"
         />
       </div>

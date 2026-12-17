@@ -200,8 +200,20 @@
 }
 
 @layer base {
+  /* ברירת המחדל היא עברית, ולכן rtl. הדף האנגלי מגיע עם
+     dir="ltr" על <html> (ראה src/lib/i18n/RootShell.tsx), והכלל
+     השני הוא מה שמתרגם את התכונה הזאת ל-CSS.
+
+     התכונה לבדה כבר קובעת כיוון בכל דפדפן מודרני, והכלל הראשון
+     קיים כאן מלכתחילה כחגורה נוספת. הבעיה היא שחגורה שמקבעת rtl
+     גוברת על dir=ltr - כלומר בלי השורות האלה הדף האנגלי היה
+     נטען RTL למרות התכונה. */
   html {
     direction: rtl;
+  }
+
+  html[dir="ltr"] {
+    direction: ltr;
   }
 
   body {
@@ -248,4 +260,150 @@
     transition: none !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* ============================================================
+   התאמות נגישות - הכללים הגלובליים של
+   src/components/AccessibilityWidget.tsx. נוסף 17/12/2026.
+
+   ── למה כאן ולא בקומפוננטה ──
+   במקור (MK-STUDIO) הם הוזרקו כ-<style dangerouslySetInnerHTML> מתוך
+   הקומפוננטה. כאן הם בקובץ, משלוש סיבות: הם נטענים לפני הצביעה הראשונה
+   ולא אחריה, שתי קבוצות הנתיבים מייבאות את הקובץ ממילא, ואין צורך
+   ב-dangerouslySetInnerHTML בשביל CSS סטטי.
+
+   ── למה מחוץ לכל @layer ──
+   `@import "tailwindcss"` מצהיר על ארבע שכבות, וכלל שלא יושב באף שכבה
+   גובר על כולן. כאן זה בדיוק מה שצריך: ההתאמות חייבות לגבור על כל
+   יוטיליטי של Tailwind שהקומפוננטה כתבה. ה-!important נשאר מעבר לזה,
+   כי חלק מהכללים צריכים לגבור גם על style inline (ה-GSAP כותב כאלה).
+
+   ── [data-a11y-ui] ──
+   כל כלל שצובע או משנה טיפוגרפיה מחריג את התוסף עצמו ואת כל צאצאיו.
+   הפאנל שומר על הצבעים של האתר גם כשהדף כולו שחור-צהוב, וזו ההתנהגות
+   שתוסף נגישות חייב: הפקדים הם הדרך חזרה, והם צריכים להיראות אותו דבר
+   בכל מצב. היוצא מן הכלל היחיד הוא גווני אפור, שיושב על <html> ולכן
+   חל גם עליו - ושם זה נכון, כי מסנן על חלק מהמסך נקרא כתקלה.
+   ============================================================ */
+:root {
+  --a11y-scale: 1;
+  --a11y-lh: normal;
+  --a11y-ls: normal;
+}
+
+/* הגדלת טקסט. אחוז על <html> מתייחס לגודל ההתחלתי של הדפדפן, ולכן
+   כל מה שנמדד ב-rem או ב-em נוסע איתו. סקלת הטיפוגרפיה של האתר היא
+   clamp(rem, rem + vw, rem) - ה-vw לא גדל, אבל הגבולות כן, ובפועל
+   הטקסט נוחת עליהם. ראה את המדידה בראש AccessibilityWidget.tsx. */
+html[data-a11y-scaled="true"] {
+  font-size: calc(100% * var(--a11y-scale));
+}
+
+html[data-a11y-spacing="on"] body *:not([data-a11y-ui]):not([data-a11y-ui] *) {
+  line-height: var(--a11y-lh) !important;
+  letter-spacing: var(--a11y-ls) !important;
+}
+
+/* פונט קריא. באתר הזה גוף הטקסט כבר Assistant, ולכן מה שהכלל באמת
+   עושה הוא להחליף את שתי הכותרות מ-Frank Ruhl Libre (סריף) לאותו סאנס,
+   ולהעבות את הכל ל-600. הערך נגזר מ---font-body ולא נכתב כשם משפחה,
+   כדי שהחלפת הגופן באתר תגיע לכאן מעצמה. */
+html[data-a11y-font="on"] body *:not([data-a11y-ui]):not([data-a11y-ui] *) {
+  font-family: var(--font-body) !important;
+  font-weight: 600 !important;
+}
+
+/* הדגשת קישורים. הרקע הוא הדבש של המותג ולא צהוב גנרי: דיו על דבש
+   נמדד 9.13:1, והדבש עצמו 1.79:1 מול הקרם - כלומר נראה מיד. */
+html[data-a11y-links="on"] body a:not([data-a11y-ui] a) {
+  text-decoration: underline !important;
+  text-decoration-thickness: 2px !important;
+  text-underline-offset: 3px !important;
+  background: var(--color-honey) !important;
+  padding: 0 3px;
+  border-radius: 3px;
+}
+
+/* עצירת תנועה. חל גם על התוסף עצמו, בכוונה - "עצירת אנימציות" שמשאירה
+   את הפאנל שלה מונפש היא בדיחה. זהה לכלל של prefers-reduced-motion
+   שלמעלה: none ולא 0.001ms. */
+html[data-a11y-motion="off"] *,
+html[data-a11y-motion="off"] *::before,
+html[data-a11y-motion="off"] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+html[data-a11y-cursor="big"],
+html[data-a11y-cursor="big"] * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M8 4 L8 38 L17 29 L23 43 L30 40 L24 26 L36 26 Z' fill='%23201B1B' stroke='%23F5EFE4' stroke-width='2.5'/%3E%3C/svg%3E") 6 3, auto !important;
+}
+
+/* הסתרת תמונות.
+   ⚠️ `:is(a, button) svg` מוחרג, וזו חריגה מהמקור: שבעת כפתורי
+   הוואטסאפ של האתר, הגל בלוגו וחצי האקורדיון ב-FAQ הם כולם svg בתוך
+   פקד. הסתרה שלהם לא מסירה תמונה אלא מרוקנת את הכפתורים, ובדף שכל
+   תכליתו המרה אחת זה נזק ולא התאמה. אייקון בתוך פקד הוא חלק מהפקד. */
+html[data-a11y-images="off"]
+  body
+  :is(img, picture, video, svg):not([data-a11y-ui] *):not([data-a11y-keep]):not(:is(a, button) svg) {
+  visibility: hidden !important;
+}
+html[data-a11y-images="off"] body img:not([data-a11y-ui] *):not([data-a11y-keep]) {
+  position: relative;
+  visibility: visible !important;
+  opacity: 0;
+}
+
+/* ניגודיות כהה · שחור עם צהוב. ערכי התקן, לא ערכי המותג - וזו הנקודה:
+   מי שמדליק את זה מבקש ניגודיות מקסימלית ולא את הקרם והלבנדר. */
+html[data-a11y-contrast="dark"] body *:not([data-a11y-ui]):not([data-a11y-ui] *) {
+  background-color: #000 !important;
+  background-image: none !important;
+  color: #ffe14d !important;
+  border-color: #ffe14d !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+html[data-a11y-contrast="dark"] body {
+  background: #000 !important;
+}
+/* ⚠️ שני ה-:not ואת הקו התחתון הוספתי, והם לא קוסמטיקה.
+   כלל ה-* שמעליו מודד (0,3,2) והכלל הזה מדד (0,2,4) - כלומר הצהוב גבר,
+   וכל קישור בדף נצבע בדיוק כמו טקסט רגיל. נמדד: צבע הקישור במצב כהה
+   חזר rgb(255,225,77), זהה לכותרת. קישור שאי אפשר להבחין בו מטקסט הוא
+   כשל של WCAG 1.4.1, ובמצב נגישות זה אבסורד. ה-:not הנוסף מעלה את
+   המדידה ל-(0,3,3), והקו התחתון נותן סימן שאינו צבע - מה שצריך גם כי
+   מצב הניגודיות מוחק את הרקע של כפתורי ה-CTA ומשאיר אותם בלי צורה. */
+html[data-a11y-contrast="dark"] body a:not([data-a11y-ui] a):not([data-a11y-ui]) {
+  color: #7fdcff !important;
+  text-decoration: underline !important;
+}
+
+/* ניגודיות בהירה · לבן עם שחור. */
+html[data-a11y-contrast="light"] body *:not([data-a11y-ui]):not([data-a11y-ui] *) {
+  background-color: #fff !important;
+  background-image: none !important;
+  color: #000 !important;
+  border-color: #000 !important;
+  box-shadow: none !important;
+}
+html[data-a11y-contrast="light"] body {
+  background: #fff !important;
+}
+html[data-a11y-contrast="light"] body a:not([data-a11y-ui] a):not([data-a11y-ui]) {
+  color: #0043a8 !important;
+  text-decoration: underline !important;
+}
+
+/* גווני אפור. על <html> ולא על body, וזה לא עניין של טעם.
+   מסנן הופך את האלמנט ל-containing block לכל צאצא position:fixed - אז
+   עם המסנן על body, הכפתור הצף הזה, סרגל הקריאה והנאבבר היו מפסיקים
+   למדוד מהחלון ומתחילים למדוד מתיבת ה-body. בדף ארוך זה מחנה אותם הרבה
+   מתחת לקיפול והם נראים מחוקים. מפרט Filter Effects מחריג את שורש
+   המסמך מיצירת ה-containing block הזה, ולכן מדרגה אחת למעלה נותנת בדיוק
+   את אותה תוצאה חזותית בלי שום נזק לפריסה. */
+html[data-a11y-contrast="mono"] {
+  filter: grayscale(1) contrast(1.08) !important;
 }

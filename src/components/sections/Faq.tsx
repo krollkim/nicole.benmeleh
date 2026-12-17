@@ -2,19 +2,25 @@
 
 import ScrollReveal from '@/components/ui/ScrollReveal'
 import StaggerReveal from '@/components/ui/StaggerReveal'
+import type { Dictionary } from '@/dictionaries/types'
 
 /**
  * Section 8 - "שאלות שחוזרות" (docs/nicole-page-copy-v11.md).
  *
- * All seven Q&As, verbatim, in doc order. Built as a native <details>/
- * <summary> accordion - no JS needed, keyboard-operable and correctly
- * exposed to assistive tech out of the box.
+ * All nine Q&As, in doc order. Built as a native <details>/<summary>
+ * accordion - no JS needed, keyboard-operable and correctly exposed to
+ * assistive tech out of the box.
+ *
+ * ── THE MIRRORING IS GONE (17/12/2026) ──
+ * The nine entries used to be hand-copied into both this file and
+ * src/lib/schema.ts, with a warning in each telling the next person to
+ * remember the other. They now come from src/dictionaries/{he,en}.ts, which
+ * both this component and faqPageJsonLd read, so the visible accordion and
+ * the structured data cannot drift apart any more. Edit the dictionary.
  *
  * "את מטפלת רק בנשים?" - corrected from "אתה" in copy doc v1.3 (the source had
  * a typo; the visitor asks in her own voice, so the address is female like the
- * rest of the page). The same string is mirrored in src/lib/schema.ts
- * (faqPageJsonLd) - if it ever changes again, change BOTH or the page and its
- * structured data desync.
+ * rest of the page).
  *
  * "כמה זה עולה?" deliberately answers with no price. DECIDED 01/12/2026
  * by Kim after a research round. Do not add one without reading this.
@@ -51,88 +57,31 @@ import StaggerReveal from '@/components/ui/StaggerReveal'
  * never as a price list - the series is built after the diagnosis and
  * genuinely varies.
  *
- * The answer text is mirrored in src/lib/schema.ts faqPageJsonLd - if it
- * ever changes, change BOTH.
+ * ⚠️ That decision covers BOTH languages. src/dictionaries/en.ts gives no
+ * number either, and the English answer must not "helpfully" add one.
  */
 
-interface QA {
-  q: string
-  a: string
+export interface FaqProps {
+  d: Dictionary['faq']
 }
 
-const faqs: QA[] = [
-  {
-    q: 'זה כואב?',
-    a: 'שיאצו לא כואב, הוא נעים ומרפה. בדיקור מרגישים דקירה קלה ברגע ההחדרה, וכשהמחטים בפנים זה לא כואב. רוב הנשים נרגעות ונרדמות.',
-  },
-  {
-    q: 'צריך להתפשט?',
-    a: 'לא. הטיפול נעשה עם בגדים.',
-  },
-  {
-    q: 'כמה זמן זה לוקח?',
-    a: 'המפגש הוא בערך 45 דקות. המפגש הראשון קצת ארוך יותר כי הוא כולל אבחון ושיחה.',
-  },
-  {
-    q: 'כמה טיפולים אני צריכה?',
-    a: 'תלוי בך ובמה שהגוף מראה באבחון. אני לא נוקבת במספר לפני שראיתי אותך. בדרך כלל עובדות בסדרה, בערך פעם בשבוע, ומתאימות את הקצב לתגובה.',
-  },
-  {
-    q: 'כמה זה עולה?',
-    a: 'זה תלוי בסוג הטיפול ובסדרה שנבנה יחד. כתבי לי ונדבר על זה בפתיחות.',
-  },
-  {
-    // Known copy issue, intentionally preserved - see file header comment.
-    q: 'את מטפלת רק בנשים?',
-    a: 'רוב מי שמגיע אליי הן נשים, ובעיקר בנושאים של פוריות, הריון ואיזון הורמונלי. אני מטפלת גם בגברים.',
-  },
-  {
-    q: 'זה במקום רופא?',
-    a: 'לא. רפואה סינית היא טיפול משלים. היא לא מחליפה בדיקות, אבחנות או טיפול רפואי, ואני תמיד אשמח שנעבוד לצד הגורמים המטפלים שלך.',
-  },
-  {
-    // נוסף 16/12/2026. המקור הוא שיחת וואטסאפ של קים עם ניקול:
-    // "המענה שלה זה בין שעה לשלוש". זה כל מה שהיא אמרה.
-    //
-    // התוספת "אם כתבת בשעה שאני בטיפול" ו"אני חוזרת לכל פנייה" הן
-    // ניסוח שלנו, לא ציטוט - שווה שניקול תאשר אותן במפורש.
-    //
-    // כאן ולא מתחת לכפתור בסקשן 8: קים ביקש שזה ייכנס כשאלה.
-    // התפקיד זהה - אישה שכותבת בלילה ולא מקבלת תשובה מתחילה לנחש,
-    // וחצי שעה של שקט נקראת כ"היא לא עונה". משפט אחד מנטרל את זה.
-    q: 'כמה זמן לוקח לך לחזור אליי?',
-    a: 'בדרך כלל בין שעה לשלוש. אם כתבת בשעה שאני בטיפול, זה ייקח קצת יותר - אבל אני חוזרת לכל פנייה.',
-  },
-  {
-    // נוסף 01/12/2026. המקור אינו docs/nicole-page-copy-v11.md כמו שאר
-    // השאלות, אלא שיחת וואטסאפ של קים עם ניקול באותו ערב שבה היא
-    // אישרה את הניסוח ("שנכון").
-    //
-    // אחרון בכוונה: ה-FAQ נגמר בכך שהיא מוכנה להגיד "לא אני", ומיד
-    // אחריו בא סקשן 8 שהוא הבקשה. מי שקוראת את זה פוגשת מטפלת שלא
-    // מנסה למכור לה, ואז מתבקשת לכתוב.
-    //
-    // ניקול חששה שזה יותר מדי מידע ושזה נדיר. שתי ההסתייגויות שלה
-    // נמצאות בתשובה עצמה - "נדיר" ו"רק מתוך השיחה והאבחון" - כדי
-    // שהיא לא תתחייב ליותר ממה שהיא יכולה לעמוד בו.
-    q: 'יש מצבים שאת לא האדם הנכון?',
-    a: 'יש. זה תלוי במה שעולה באבחון - אם מה שאת צריכה דורש מומחיות אחרת, או טיפול שאני לא נותנת, אני אומרת את זה ומפנה אותך הלאה. זה נדיר, ואני יודעת את זה רק מתוך השיחה והאבחון. אבל אם זה המצב, תשמעי את זה ממני.',
-  },
-]
-
-export default function Faq() {
+export default function Faq({ d }: FaqProps) {
   return (
     <section id="faq" className="px-4 py-24 md:px-8 md:py-32">
       <div className="mx-auto w-full max-w-measure-wide">
         <ScrollReveal>
-          <h2 className="text-start font-display text-h2 font-medium text-ink">
-            שאלות שחוזרות
-          </h2>
+          <h2 className="text-start font-display text-h2 font-medium text-ink">{d.h2}</h2>
         </ScrollReveal>
 
         <StaggerReveal stagger={0.1} columns={1} className="mt-12 flex flex-col border-t border-ink/15">
-          {faqs.map((item) => {
-            const isPainQuestion = item.q === 'זה כואב?'
+          {d.items.map((item, i) => {
+            /* הפלייסהולדר של תמונת הדיקור שייך לשאלה "זה כואב?", והיא
+               הראשונה בשני המילונים. קודם ההשוואה הייתה למחרוזת העברית
+               עצמה - מה שאומר שבאנגלית הוא פשוט לא היה מופיע. אינדקס
+               הוא מה שעובד בשתי השפות; הסדר הוא חלק מהקופי, ושתי השפות
+               מחזיקות אותו זהה. ממילא זה בלוק זמני שיימחק כשהתצלום
+               האמיתי ייכנס. */
+            const isPainQuestion = i === 0
             return (
               <div key={item.q}>
                 <details className="group border-b border-ink/15 py-5">
@@ -163,9 +112,9 @@ export default function Faq() {
                         className="mt-5 flex min-h-[200px] items-center justify-center border-2 border-dashed border-ink/20 p-6 text-center"
                       >
                         <span className="text-label text-ink-soft">
-                          מקום שמור לתמונת דיקור
+                          {d.needlePlaceholder[0]}
                           <br />
-                          טרם צולמה
+                          {d.needlePlaceholder[1]}
                         </span>
                       </div>
                     </>

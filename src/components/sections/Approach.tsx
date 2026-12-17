@@ -3,6 +3,7 @@
 import ScrollReveal from '@/components/ui/ScrollReveal'
 import TreeRings from '@/components/ui/TreeRings'
 import { WhatsAppLeadButton } from '@/components/WhatsAppLeadButton'
+import type { Dictionary } from '@/dictionaries/types'
 
 /**
  * סקשן 3 - "לא כל אחת מקבלת את אותו טיפול". אופציה 3f מקלוד דיזיין.
@@ -25,7 +26,13 @@ import { WhatsAppLeadButton } from '@/components/WhatsAppLeadButton'
  *
  * id="approach" - הנאבבר מקשר אליו ב-brand.json. לא לשנות.
  */
-export default function Approach() {
+export interface ApproachProps {
+  d: Dictionary['approach']
+  common: Dictionary['common']
+  whatsappMessage: string
+}
+
+export default function Approach({ d, common, whatsappMessage }: ApproachProps) {
   return (
     <section
       id="approach"
@@ -40,19 +47,18 @@ export default function Approach() {
           ביחס לבובה הממורכזת שמעליהן. */}
       <div className="order-2 flex flex-col justify-center px-shell pt-16 pb-24 lg:pe-gutter lg:ps-24 lg:py-0">
         <ScrollReveal>
-          <p className="mb-4 text-label font-semibold text-ink-soft lg:mb-6">
-            לא כל אחת מקבלת את אותו טיפול
-          </p>
+          <p className="mb-4 text-label font-semibold text-ink-soft lg:mb-6">{d.eyebrow}</p>
           <h2 id="approach-title" className="mb-10 font-display text-display text-ink lg:mb-16">
-            <span className="lg:block">המפגש הראשון </span>
-            <span className="lg:block">הוא לא טיפול. </span>
-            <span className="lg:block">הוא אבחון.</span>
+            {/* שורה לכל איבר, ו-lg:block מפעיל את השבירה רק בדסקטופ.
+                הרווח בסוף כל מחרוזת במילון הוא מה שמחזיק את הריווח
+                כשהשורות נקראות כמשפט אחד במובייל - לא להסיר אותו. */}
+            {d.h2Lines.map((line) => (
+              <span key={line} className="lg:block">
+                {line}
+              </span>
+            ))}
           </h2>
-          <p className="max-w-measure text-body text-ink">
-            אני בודקת דופק, מאבחנת את הבטן, ושומעת ממך את כל הסיפור, לא רק את התסמין שהביא אותך.
-            מתוך זה אני בונה אסטרטגיית טיפול שמתאימה לך, ומחליטה אם נעבוד בשיאצו, בדיקור, או
-            בשילוב.
-          </p>
+          <p className="max-w-measure text-body text-ink">{d.body}</p>
 
           {/* CTA בכל סקשן (11/10/2026). הכפתור הצף ירד - הפינה שייכת
               לתוסף הנגישות - ובמקומו כל פריים עומד בפני עצמו, כך שמי
@@ -62,6 +68,8 @@ export default function Approach() {
               align="start"
               funnel="approach"
               showSubtext={false}
+              copy={common}
+              message={whatsappMessage}
               buttonClassName="text-lead px-10 py-4"
             />
           </div>

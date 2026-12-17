@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import { WhatsAppLeadButton } from '@/components/WhatsAppLeadButton'
+import type { Dictionary } from '@/dictionaries/types'
 
 /**
  * סקשן 1 - Hero. Full-bleed photograph, the heading sitting quietly on it.
@@ -32,12 +33,19 @@ import { WhatsAppLeadButton } from '@/components/WhatsAppLeadButton'
  * mobile stops are pushed higher. Measured with the text hidden, sampling the
  * backdrop inside each text box - see scrim-test in the scratchpad.
  *
- * This <h1> is the ONLY <h1> on the page. Copy is verbatim from
- * docs/nicole-page-copy-v11.md, headline option א׳.
+ * This <h1> is the ONLY <h1> on the page. The Hebrew copy is headline
+ * option א׳ from docs/nicole-page-copy-v11.md; it now lives in
+ * src/dictionaries/he.ts, and the English is a draft translation of it.
  *
  * LCP: the photograph is `priority` and is not wrapped in any reveal.
  */
-export default function Hero() {
+export interface HeroProps {
+  d: Dictionary['hero']
+  common: Dictionary['common']
+  whatsappMessage: string
+}
+
+export default function Hero({ d, common, whatsappMessage }: HeroProps) {
   return (
     <section id="hero" className="w-full overflow-hidden pb-16 lg:py-24">
       {/* הפיצול מתחיל ב-md ולא ב-lg. בגרסה הקודמת טור אחד נמשך עד 1024,
@@ -61,11 +69,9 @@ export default function Hero() {
         <div className="relative z-10 order-2 -mt-20 px-4 md:order-1 md:mt-0 md:px-0 md:ps-6 lg:ps-24">
           <div className="bg-ground p-6 lg:p-0 lg:py-14">
             <h1 className="text-balance font-display text-display font-medium text-ink">
-              וסת שמכאיבה. עיכול שלא מסתדר. כאב שחוזר ולא עובר.
+              {d.h1}
             </h1>
-            <p className="mt-6 max-w-measure text-lead text-ink-soft">
-              רפואה סינית לנשים, בקליניקה בתל אביב. מתחילות באבחון, ומשם מטפלות בשורש.
-            </p>
+            <p className="mt-6 max-w-measure text-lead text-ink-soft">{d.lead}</p>
             {/* ממורכז במובייל, בתחילת השורה מ-md. md הוא בדיוק הברייקפוינט
                 שבו ההירו מתפצל לשני טורים, אז זה חל על מצב הטור היחיד.
 
@@ -85,6 +91,8 @@ export default function Hero() {
               <WhatsAppLeadButton
                 align="start"
                 showSubtext={false}
+                copy={common}
+                message={whatsappMessage}
                 buttonClassName="text-lead px-10 py-4"
               />
             </div>
@@ -99,7 +107,7 @@ export default function Hero() {
         <div className="relative order-1 h-[60svh] w-full overflow-hidden lg:order-2 lg:h-[82vh]">
           <Image
             src="/images/room-empty-1200-gc.webp"
-            alt="חדר הטיפולים של ניקול בן מלך: מיטת טיפולים, חלון מהרצפה לתקרה ועץ גדול בחוץ"
+            alt={d.imageAlt}
             fill
             priority
             sizes="(max-width: 1023px) 100vw, 52vw"
