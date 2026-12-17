@@ -93,8 +93,8 @@ export const en: Dictionary = {
       },
       {
         n: '02',
-        title: 'Periods and hormonal balance',
-        body: 'A painful or irregular cycle, symptoms that come back every month and disrupt your life.',
+        title: 'Imbalance and pain around your cycle',
+        body: 'A painful or irregular period, and hormonal symptoms that come back every month and disrupt your life.',
       },
       {
         n: '03',
@@ -235,7 +235,6 @@ I recommend her with great love and with all my heart`,
 
   faq: {
     h2: 'Questions that come up',
-    needlePlaceholder: ['Reserved for an acupuncture photo', 'Not yet shot'],
     items: [
       {
         q: 'Does it hurt?',

@@ -183,8 +183,6 @@ export interface Dictionary {
   faq: {
     h2: string
     items: FaqItemDict[]
-    /** שתי שורות הפלייסהולדר של תמונת הדיקור שטרם צולמה. */
-    needlePlaceholder: [string, string]
   }
 
   howItWorks: {

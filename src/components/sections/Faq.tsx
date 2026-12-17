@@ -74,55 +74,29 @@ export default function Faq({ d }: FaqProps) {
         </ScrollReveal>
 
         <StaggerReveal stagger={0.1} columns={1} className="mt-12 flex flex-col border-t border-ink/15">
-          {d.items.map((item, i) => {
-            /* הפלייסהולדר של תמונת הדיקור שייך לשאלה "זה כואב?", והיא
-               הראשונה בשני המילונים. קודם ההשוואה הייתה למחרוזת העברית
-               עצמה - מה שאומר שבאנגלית הוא פשוט לא היה מופיע. אינדקס
-               הוא מה שעובד בשתי השפות; הסדר הוא חלק מהקופי, ושתי השפות
-               מחזיקות אותו זהה. ממילא זה בלוק זמני שיימחק כשהתצלום
-               האמיתי ייכנס. */
-            const isPainQuestion = i === 0
-            return (
-              <div key={item.q}>
-                <details className="group border-b border-ink/15 py-5">
-                  <summary
-                    className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 font-display text-h3 font-medium text-ink [&::-webkit-details-marker]:hidden [&::marker]:content-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lavender focus-visible:ring-offset-2"
+          {d.items.map((item) => (
+            <div key={item.q}>
+              <details className="group border-b border-ink/15 py-5">
+                <summary
+                  className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 font-display text-h3 font-medium text-ink [&::-webkit-details-marker]:hidden [&::marker]:content-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lavender focus-visible:ring-offset-2"
+                >
+                  <span>{item.q}</span>
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    className="h-5 w-5 flex-shrink-0 text-lavender transition-transform duration-200 group-open:rotate-180"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={2}
                   >
-                    <span>{item.q}</span>
-                    <svg
-                      aria-hidden="true"
-                      viewBox="0 0 24 24"
-                      className="h-5 w-5 flex-shrink-0 text-lavender transition-transform duration-200 group-open:rotate-180"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth={2}
-                    >
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M6 9l6 6 6-6" />
-                    </svg>
-                  </summary>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M6 9l6 6 6-6" />
+                  </svg>
+                </summary>
 
-                  <p className="mt-3 max-w-measure text-body text-ink-soft">{item.a}</p>
-
-                  {isPainQuestion && (
-                    <>
-                      {/* PLACEHOLDER - no acupuncture/needle photo exists yet (assets map §"מה חסר", item 1).
-                          Do NOT substitute another image. Remove this block when the real photo arrives. */}
-                      <div
-                        role="note"
-                        className="mt-5 flex min-h-[200px] items-center justify-center border-2 border-dashed border-ink/20 p-6 text-center"
-                      >
-                        <span className="text-label text-ink-soft">
-                          {d.needlePlaceholder[0]}
-                          <br />
-                          {d.needlePlaceholder[1]}
-                        </span>
-                      </div>
-                    </>
-                  )}
-                </details>
-              </div>
-            )
-          })}
+                <p className="mt-3 max-w-measure text-body text-ink-soft">{item.a}</p>
+              </details>
+            </div>
+          ))}
         </StaggerReveal>
 
         {/* הסקשן היחיד בלי CTA, וזו החלטה (13/10/2026). שלוש סיבות:
